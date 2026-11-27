@@ -1,5 +1,6 @@
 package com.avlmarket.ui;
 
+import com.avlmarket.laboratory.LaboratoryService;
 import com.avlmarket.service.InventoryService;
 import com.avlmarket.service.StatisticsService;
 import com.avlmarket.ui.common.Assets;
@@ -12,7 +13,7 @@ import com.avlmarket.ui.view.StatisticsView;
 import com.avlmarket.ui.shell.AppShell;
 import com.avlmarket.ui.shell.View;
 import com.avlmarket.ui.view.DashboardView;
-import com.avlmarket.ui.view.PendingModuleView;
+import com.avlmarket.ui.lab.LaboratoryView;
 import javafx.application.Application;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
@@ -61,9 +62,8 @@ public final class AvlMarketApp extends Application {
         shell.register(View.SEARCH, () -> new SearchView(shell, service, actions));
         shell.register(View.TREE, () -> new TreeVisualizerView(shell, service));
         shell.register(View.STATISTICS, () -> new StatisticsView(service, statistics));
-        shell.register(View.LABORATORY, () -> new PendingModuleView(View.LABORATORY, "M07.5",
-                List.of("Escenarios LL, RR, LR y RL sobre árboles independientes",
-                        "Eliminaciones, validaciones y carga de 1.000 códigos con PASS/FAIL calculado")));
+        // El laboratorio usa sus propios árboles AVL aislados; no recibe el servicio comercial.
+        shell.register(View.LABORATORY, () -> new LaboratoryView(shell, new LaboratoryService()));
         shell.navigate(View.DASHBOARD);
         return shell;
     }

@@ -89,7 +89,7 @@ public final class Ui {
         };
         VBox texts = new VBox(2);
         if (title != null) {
-            texts.getChildren().add(label(title, "banner-title"));
+            texts.getChildren().add(wrapping(title, "banner-title"));
         }
         if (message != null) {
             texts.getChildren().add(wrapping(message));

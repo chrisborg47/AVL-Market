@@ -4,7 +4,7 @@ Aplicación académica de inventario para el curso Estructura de Datos de la Uni
 
 ## Estado
 
-**M07.4 completado:** aplicación JavaFX con AppShell y sidebar únicos; CRUD real sobre el AVL; visualizador del árbol con recorridos y verificación integral; Dashboard y estadísticas calculadas con datos reales. La suite automatizada tiene 148 pruebas, todas aprobadas.
+**M07.5 completado:** aplicación JavaFX con AppShell y sidebar únicos; CRUD real sobre el AVL; visualizador del árbol con recorridos y verificación integral; Dashboard y estadísticas con datos reales; laboratorio académico interactivo con árboles aislados. La suite automatizada tiene 174 pruebas, todas aprobadas.
 
 | Módulo | Estado |
 |---|---|
@@ -14,7 +14,7 @@ Aplicación académica de inventario para el curso Estructura de Datos de la Uni
 | Buscar | Búsqueda por código en el AVL, con acciones Actualizar y Eliminar |
 | Árbol AVL | Dibujo del árbol real (código, altura y FB por nodo), zoom, inspector, recorridos paso a paso y verificación integral |
 | Estadísticas | EST-01 a EST-08: comerciales (productos, unidades, agotados, valor en ₡) y estructurales (altura, nodos, balance, rotaciones) |
-| Laboratorio | Pendiente (M07.5). Se muestra como contenedor identificado |
+| Laboratorio | 12 escenarios reales (rotaciones LL/RR/LR/RL, eliminaciones, rebalanceo, validaciones y cargas de 1.000 códigos) ejecutados en segundo plano sobre árboles AVL nuevos e independientes, con comprobaciones esperado/obtenido y PASS/FAIL calculado. Nunca modifica el inventario comercial |
 
 Bajo el contenido, una barra de resultados con espacio propio informa del resultado de la última operación sin tapar nada.
 
@@ -57,11 +57,11 @@ Si usas un IDE, la clase principal es `com.avlmarket.Launcher`.
 .\mvnw.cmd clean test
 ```
 
-Resultado esperado: `Tests run: 148, Failures: 0, Errors: 0, Skipped: 0` y `BUILD SUCCESS`.
+Resultado esperado: `Tests run: 174, Failures: 0, Errors: 0, Skipped: 0` y `BUILD SUCCESS`.
 
 ### Pruebas gráficas y evidencias (opcional)
 
-`M071ShellEvidence`, `M072CrudEvidence`, `M073TreeEvidence` y `M074StatisticsEvidence` (en `src/test/java/com/avlmarket/ui/evidence`) abren la aplicación real, la manejan con sus propios controles, comprueban los resultados y guardan capturas en `docs/evidencias/`. No forman parte de `mvn test`, porque necesitan escritorio. Para ejecutarlas:
+`M071ShellEvidence` a `M075LaboratoryEvidence` (en `src/test/java/com/avlmarket/ui/evidence`) abren la aplicación real, la manejan con sus propios controles, comprueban los resultados y guardan capturas en `docs/evidencias/`. No forman parte de `mvn test`, porque necesitan escritorio. Para ejecutarlas:
 
 ```powershell
 .\mvnw.cmd test-compile
@@ -91,21 +91,23 @@ src/main/java/com/avlmarket/
   validation/              ProductValidator (reglas y conversión de texto)
   structure/               AvlTree, AvlNode (interno), AvlNodeSnapshot, AvlVerificationResult
   service/                 InventoryService (único AvlTree comercial), StatisticsService, eventos y excepciones
+  laboratory/              LaboratoryService, escenarios, comprobaciones y resultados (árboles aislados, sin JavaFX)
   ui/                      AvlMarketApp (JavaFX)
     shell/                 AppShell, Sidebar, AppHeader, View
     common/                Assets, Ui, Formats, Toasts (barra de resultados), Modals, MetricCard, MetricGrid
     tree/                  TreeLayout (distribución sin JavaFX), TreeCanvas, TreeVisualizerView, TraversalPlayer
+    lab/                   LaboratoryView (ejecución con Task, sin bloquear la interfaz)
     view/                  Dashboard, Inventario, Registrar, Buscar, Estadísticas, formulario y acciones
 src/main/resources/
   assets/                  iconos, branding, decoración e ilustraciones originales
   css/theme.css            tema JavaFX (paleta opción 2)
 docs/
-  auditorias/              informes M06.1 a M06.3 y M07.1 a M07.4
-  evidencias/              capturas reales y registros de verificación (m07.1 a m07.4)
+  auditorias/              informes M06.1 a M06.3 y M07.1 a M07.5
+  evidencias/              capturas reales y registros de verificación (m07.1 a m07.5)
   mockups/                 referencias visuales (00-referencia-oficial.png es la principal)
 ```
 
-Las capas `model`, `validation`, `structure` y `service` no dependen de JavaFX. La interfaz accede al inventario solo a través de `InventoryService`. `ArchitectureRulesTest` verifica automáticamente estas reglas.
+Las capas `model`, `validation`, `structure`, `service` y `laboratory` no dependen de JavaFX. El laboratorio crea sus propios árboles aislados y no conoce el inventario comercial. La interfaz accede al inventario solo a través de `InventoryService`. `ArchitectureRulesTest` verifica automáticamente estas reglas.
 
 ## Convenciones del AVL
 
@@ -121,7 +123,7 @@ Las capas `model`, `validation`, `structure` y `service` no dependen de JavaFX. 
 - M07.2: capa de servicio, inventario y CRUD. Completado
 - M07.3: visualizador AVL, recorridos y verificación integral. Completado
 - M07.4: Dashboard y estadísticas. Completado
-- M07.5: laboratorio de pruebas
+- M07.5: laboratorio académico interactivo. Completado
 - M08 y M09: pruebas integrales, evidencias y entrega
 
 Repositorio: https://github.com/chrisborg47/AVL-Market

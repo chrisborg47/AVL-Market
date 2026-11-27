@@ -1,0 +1,49 @@
+AVL Market — Evidencia M07.5 (Laboratorio). Generado: 2026-11-27T16:29:13.5499906 | Java 21.0.12.1 | JavaFX 21.0.6+3
+Inventario comercial de prueba: 30, 20, 10, 40, 50 (solo para demostrar el aislamiento).
+
+PASS INIT-1 — Estado inicial: los 12 escenarios pendientes y ningún resultado mostrado
+CAPTURA 01-laboratorio-inicial.png (1440x900)
+PASS ROT-LL — Mostrado: PASS · raíz 20 · nodos 3 · altura 2 · rotaciones 1 · 24 comprobaciones · duración 19 ms (esperado: raíz 20, nodos 3, altura 2, rotaciones 1)
+PASS ROT-LL-TRAV — Preorden 20, 10, 30 y postorden 10, 30, 20 mostrados desde el resultado real
+PASS ROT-LL-STEP — Recorrido paso a paso (TraversalPlayer) sobre el árbol del laboratorio
+CAPTURA 02-rotacion-ll.png (1440x900)
+PASS ROT-RR — Mostrado: PASS · raíz 20 · nodos 3 · altura 2 · rotaciones 1 · 24 comprobaciones · duración 1 ms (esperado: raíz 20, nodos 3, altura 2, rotaciones 1)
+PASS ROT-RR-TRAV — Preorden 20, 10, 30 y postorden 10, 30, 20 mostrados desde el resultado real
+CAPTURA 03-rotacion-rr.png (1440x900)
+PASS ROT-LR — Mostrado: PASS · raíz 20 · nodos 3 · altura 2 · rotaciones 2 · 24 comprobaciones · duración < 1 ms (esperado: raíz 20, nodos 3, altura 2, rotaciones 2)
+PASS ROT-LR-TRAV — Preorden 20, 10, 30 y postorden 10, 30, 20 mostrados desde el resultado real
+CAPTURA 04-rotacion-lr.png (1440x900)
+PASS ROT-RL — Mostrado: PASS · raíz 20 · nodos 3 · altura 2 · rotaciones 2 · 24 comprobaciones · duración < 1 ms (esperado: raíz 20, nodos 3, altura 2, rotaciones 2)
+PASS ROT-RL-TRAV — Preorden 20, 10, 30 y postorden 10, 30, 20 mostrados desde el resultado real
+CAPTURA 05-rotacion-rl.png (1440x900)
+PASS DEL-LEAF — Mostrado: PASS · raíz 20 · nodos 2 · altura 2 · rotaciones 0 · 22 comprobaciones · duración 3 ms (esperado: raíz 20, nodos 2, altura 2, rotaciones 0)
+CAPTURA 06-eliminacion-hoja.png (1440x900)
+PASS DEL-ONE — Mostrado: PASS · raíz 20 · nodos 3 · altura 2 · rotaciones 0 · 25 comprobaciones · duración < 1 ms (esperado: raíz 20, nodos 3, altura 2, rotaciones 0)
+PASS DEL-TWO — Mostrado: PASS · raíz 25 · nodos 4 · altura 3 · rotaciones 0 · 29 comprobaciones · duración 12 ms (esperado: raíz 25, nodos 4, altura 3, rotaciones 0)
+CAPTURA 07-eliminacion-dos-hijos.png (1440x900)
+PASS DEL-TWO-SUCC — La tabla muestra el registro comercial completo del sucesor 25 conservado
+CAPTURA 07b-eliminacion-dos-hijos-comprobaciones.png (1440x900)
+PASS DEL-MISSING — Mostrado: PASS · raíz 20 · nodos 3 · altura 2 · rotaciones 0 · 21 comprobaciones · duración 1 ms (esperado: raíz 20, nodos 3, altura 2, rotaciones 0)
+PASS DEL-REBALANCE — Mostrado: PASS · raíz 20 · nodos 4 · altura 3 · rotaciones 1 · 28 comprobaciones · duración < 1 ms (esperado: raíz 20, nodos 4, altura 3, rotaciones 1)
+CAPTURA 08-rebalanceo-eliminacion.png (1440x900)
+PASS VALIDATION — Duplicado, 10 entradas inválidas y actualización inválida rechazados; solo el agotado válido se agrega (4 nodos)
+CAPTURA 09-validaciones-rechazadas.png (1440x900)
+PASS BULK-CONTROLS — Durante la ejecución los controles incompatibles se deshabilitan y luego se restauran
+PASS BULK-ASC — Mostrado: PASS · raíz 512 · nodos 1000 · altura 10 · rotaciones 990 · 16 comprobaciones · duración 89 ms (esperado: raíz null, nodos 1000, altura 10, rotaciones 990)
+PASS BULK-NO-RENDER — Las 1.000 inserciones no se dibujan; el árbol se ofrece bajo demanda
+PASS BULK-TRUNC — Resultado de 1.000 nodos sin textos ni botones recortados: []
+CAPTURA 10-carga-1000.png (1440x900)
+PASS BULK-RENDER — Visualización opcional: 1.000 nodos dibujados una sola vez (escenario 89 ms, renderizado 39 ms)
+CAPTURA 10b-carga-1000-arbol.png (1440x900)
+PASS BULK-DESC — Mostrado: PASS · raíz 489 · nodos 1000 · altura 10 · rotaciones 990 · 16 comprobaciones · duración 70 ms (esperado: raíz null, nodos 1000, altura 10, rotaciones 990)
+PASS RESET — Reiniciar resultados devuelve todos los escenarios a pendiente
+PASS ROT-LR — Mostrado: PASS · raíz 20 · nodos 3 · altura 2 · rotaciones 2 · 24 comprobaciones · duración < 1 ms (esperado: raíz 20, nodos 3, altura 2, rotaciones 2)
+PASS REPEAT — Repetir LR vuelve a dar 2 rotaciones: cada ejecución usa un árbol nuevo
+PASS RUN-ALL — Ejecutar todas: 12 de 12 escenarios PASS · 288 de 288 comprobaciones satisfactorias
+CAPTURA 12-ejecutar-todas-resumen.png (1440x900)
+PASS WIDE-SIZE — 1440×900 tras ejecutar todo: etiquetas truncadas: []
+PASS ISOLATION — Inventario comercial intacto tras todos los escenarios: 5 productos, altura 3, 2 rotaciones, estadísticas [5, 6, 1, ₡7,503.00, 3, 5, Balanceado, 2]
+PASS MIN-SIZE — 1100×700: lista y detalle sin superposición; controles dentro de la tarjeta; etiquetas truncadas: []
+CAPTURA 11-laboratorio-tamano-minimo.png (1084x661)
+
+Resultado: todas las comprobaciones PASS

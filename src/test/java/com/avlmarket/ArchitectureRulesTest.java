@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ArchitectureRulesTest {
 
     private static final Path MAIN = Path.of("src", "main", "java", "com", "avlmarket");
-    private static final List<String> CORE_LAYERS = List.of("model", "validation", "structure", "service");
+    private static final List<String> CORE_LAYERS = List.of("model", "validation", "structure", "service", "laboratory");
 
     private static List<Path> coreFiles() throws IOException {
         List<Path> files = new java.util.ArrayList<>();
@@ -62,7 +62,7 @@ class ArchitectureRulesTest {
 
     @Test
     void expectedLayersExist() {
-        for (String layer : List.of("model", "validation", "structure", "service", "ui")) {
+        for (String layer : List.of("model", "validation", "structure", "service", "laboratory", "ui")) {
             assertTrue(Files.isDirectory(MAIN.resolve(layer)), "Falta el paquete " + layer);
         }
     }
@@ -97,16 +97,38 @@ class ArchitectureRulesTest {
 
     @Test
     void onlyTheServiceOwnsTheCommercialInventoryTree() throws IOException {
-        long owners = 0;
+        // M07.5 (ampliación autorizada): además del único árbol comercial de InventoryService, solo el
+        // contexto de ejecución del laboratorio crea árboles, aislados y propios de cada escenario.
+        Path commercialOwner = Path.of("service", "InventoryService.java");
+        Path laboratoryOwner = Path.of("laboratory", "ScenarioContext.java");
+        long commercialOwners = 0;
         for (Path file : javaFiles(MAIN)) {
             String source = read(file);
-            if (source.contains("new AvlTree(")) {
-                owners++;
-                assertTrue(file.endsWith(Path.of("service", "InventoryService.java")),
-                        "Árbol AVL creado fuera de InventoryService: " + file);
+            if (!source.contains("new AvlTree(")) {
+                continue;
+            }
+            if (file.endsWith(commercialOwner)) {
+                commercialOwners++;
+            } else {
+                assertTrue(file.endsWith(laboratoryOwner), "Árbol AVL creado fuera de InventoryService o del laboratorio: " + file);
             }
         }
-        assertTrue(owners == 1, "Debe existir exactamente un AvlTree comercial en producción");
+        assertTrue(commercialOwners == 1, "Debe existir exactamente un AvlTree comercial en producción");
+    }
+
+    @Test
+    void laboratoryTreesAreScenarioScopedAndIsolatedFromTheInventory() throws IOException {
+        String context = read(MAIN.resolve(Path.of("laboratory", "ScenarioContext.java")));
+        assertTrue(context.contains("private final AvlTree tree = new AvlTree();"),
+                "Cada contexto de escenario crea su propio árbol (campo de instancia)");
+        assertFalse(context.matches("(?s).*static[^;=]*AvlTree.*"), "Ningún árbol de laboratorio compartido (static)");
+        for (Path file : javaFiles(MAIN.resolve("laboratory"))) {
+            String source = read(file);
+            assertFalse(source.contains("com.avlmarket.service") || source.contains("InventoryService")
+                            || source.contains("StatisticsService"),
+                    "El laboratorio no puede conocer el inventario comercial: " + file);
+            assertFalse(source.contains("javafx"), "Laboratorio sin dependencias de JavaFX: " + file);
+        }
     }
 
     @Test
