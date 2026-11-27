@@ -1,0 +1,30 @@
+/* AVL Market: tema base JavaFX. Referencia visual: opción 2. */
+.root { -fx-font-family: "System"; -fx-font-size: 14px; -fx-background-color: #F3F8FA; -fx-text-fill: #102D49; }
+.label { -fx-text-fill: #102D49; }
+.sidebar { -fx-background-color: linear-gradient(to bottom, #FFFFFF, #EFF8FA); -fx-border-color: transparent #D1E4EA transparent transparent; -fx-padding: 24 5 12 5; -fx-spacing: 8; -fx-pref-width: 192; }
+.nav-button { -fx-background-color: transparent; -fx-text-fill: #102D49; -fx-alignment: CENTER_LEFT; -fx-background-radius: 7; -fx-padding: 13 14; -fx-cursor: hand; -fx-graphic-text-gap: 14; }
+.nav-button:hover { -fx-background-color: #E1F2F4; }
+.nav-button.active { -fx-background-color: #207E85; -fx-text-fill: white; -fx-font-weight: bold; }
+.header { -fx-background-color: linear-gradient(to right, white, #EFF8FA); -fx-border-color: transparent transparent #D1E4EA transparent; -fx-padding: 18 24; }
+.card { -fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: #C9E1EA; -fx-padding: 16; }
+.button { -fx-cursor: hand; -fx-background-radius: 8; -fx-padding: 10 16; }
+.action-register { -fx-background-color: #258C43; -fx-text-fill: white; -fx-font-weight: bold; }
+.action-search { -fx-background-color: #247BCD; -fx-text-fill: white; -fx-font-weight: bold; }
+.action-edit { -fx-background-color: #008D91; -fx-text-fill: white; -fx-font-weight: bold; }
+.action-delete { -fx-background-color: #DC454F; -fx-text-fill: white; -fx-font-weight: bold; }
+.action-register:hover,.action-search:hover,.action-edit:hover,.action-delete:hover { -fx-opacity: .88; }
+.button:disabled { -fx-opacity: .45; }
+.text-field,.combo-box,.spinner { -fx-background-color: white; -fx-border-color: #B6CFDA; -fx-border-radius: 7; -fx-background-radius: 7; }
+.text-field:focused { -fx-border-color: #008D91; }
+.invalid { -fx-border-color: #DC454F; }
+.table-view { -fx-background-color: white; -fx-border-color: #D2E5EA; -fx-border-radius: 8; }
+.table-view .column-header-background { -fx-background-color: #D5F1F2; }
+.table-view .column-header { -fx-background-color: transparent; }
+.table-row-cell:odd { -fx-background-color: #F5FAFC; }
+.table-row-cell:selected { -fx-background-color: #B9E5E8; }
+.table-row-cell:selected .text { -fx-fill: #102D49; }
+.badge-available { -fx-background-color: #DDF4DC; -fx-text-fill: #176E2B; -fx-background-radius: 20; -fx-padding: 4 9; }
+.badge-empty { -fx-background-color: #FADBDD; -fx-text-fill: #A92532; -fx-background-radius: 20; -fx-padding: 4 9; }
+.metric-blue { -fx-background-color: #E4F2FD; -fx-border-color: #BBD9F1; }
+.metric-green { -fx-background-color: #E8F7E9; -fx-border-color: #C4E5C9; }
+.metric-red { -fx-background-color: #FCEBED; -fx-border-color: #F4C6CB; }

@@ -1,0 +1,17 @@
+# AVL Market — paquete de implementación visual
+
+La referencia canónica es `mockups/00-referencia-oficial.png` (opción 2). Los demás mockups son conceptos de contenido; no copiar sus sidebars discrepantes. No se han usado recortes de mockups como assets. Los PNG de `assets/originales` son las diez imágenes generadas individualmente; los iconos restantes son dibujos SVG originales con PNG transparentes equivalentes, no nuevas generaciones de IA visual. No se incluyen las hojas agrupadas descartadas.
+
+## Implementación
+- Java 21 y JavaFX propuestos. Usar `javafx/theme.css` como punto de partida, no como aplicación terminada.
+- Un único BorderPane/AppShell: encabezado superior común, sidebar claro de 192 px aproximadamente y contenido central intercambiable. Mantener iconos, espaciado y orden constantes en todas las vistas. Solo cambia la selección activa. No agregar login, perfil de administrador ni menú de salida ficticio.
+- Navegación basada en la referencia: Inventario (pantalla inicial y resumen), Árbol AVL, Recorridos, Estadísticas, Reportes (laboratorio de pruebas), Acerca de. El laboratorio debe ser accesible desde Reportes, sin introducir informes comerciales fuera del alcance. Formularios de CRUD dentro de Inventario. No crear una segunda barra lateral.
+- Paleta: azul oscuro #123B60, turquesa #008D91, verde #258C43, azul #247BCD, rojo #DC454F, fondo #F3F8FA. Usar iconos blancos para botones activos y coloreados para controles sobre fondo claro.
+- Los botones, etiquetas, tablas, campos, tarjetas y estados deben ser controles nativos JavaFX con CSS, texto editable y accesibilidad, no capturas rasterizadas. Los iconos PNG se pueden cargar con ImageView; los SVG son fuentes escalables (JavaFX no carga SVG arbitrario mediante Image directamente).
+- Usar logo-horizontal.png, app-mark.png, cart-watermark.png y las ondas como recursos decorativos; mantener proporciones. Las ilustraciones originales son opcionales.
+- El AVL se dibuja dinámicamente con Circle, Line y Text (código, altura, factor de balance). No usar imágenes de árboles como datos. El árbol vacío tiene altura 0; hoja 1; FB = altura izquierda menos derecha. El código es entero positivo inmutable; precios BigDecimal en CRC, cantidad entera no negativa. No implementar búsqueda por nombre como sustituto de búsqueda por código.
+- Estadísticas reales: productos, unidades, agotados, valor, altura, nodos, balance integral y rotaciones elementales acumuladas. No mostrar comparaciones con sesiones anteriores: almacenamiento en memoria. Inicialmente vacío, avisar pérdida de datos al cerrar. Confirmar eliminaciones; laboratorio usa AVL independiente para no borrar inventario. Rotaciones LL 30,20,10; RR 10,20,30; LR 30,10,20; RL 10,30,20. Cada una parte de árbol vacío. Incluir eliminación de hoja/un hijo/dos hijos y rebalanceo, duplicados, inexistentes, datos inválidos y carga 1.000 consecutivos. Verificar inorden y todos los nodos después de cada modificación.
+- Los mockups contienen cifras, navegación y estados ilustrativos que no constituyen resultados de pruebas. No copiar cifras ni pantallas de éxito como evidencia. Zoom opcional.
+
+## Archivos
+`assets/icons/svg`: originales vectoriales, variantes color y blanco. `assets/icons/png`: PNG 256×256 con transparencia. `assets/originales`: imágenes generadas individualmente. `assets/branding` y `assets/decoracion`: recursos nuevos vectoriales y PNG. `mockups`: referencias completas, no assets de producción. `javafx`: tema CSS inicial, sin ejecución verificada.

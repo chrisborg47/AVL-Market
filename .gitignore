@@ -1,0 +1,27 @@
+# Maven y compilación
+target/
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Archivos temporales y registros
+*.log
+*.tmp
+*.temp
+.m060-audit-temp/
+.m061-tools/
+.mvn-cache/
+
+# IDE y configuración local
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Sistema operativo y credenciales locales
+.DS_Store
+Thumbs.db
+.env
+*.keystore
+*.jks
