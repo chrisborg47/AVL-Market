@@ -1,72 +1,120 @@
 # AVL Market
 
-Aplicación académica de inventario para el curso Estructura de Datos de la Universidad Latina de Costa Rica. El índice principal del inventario es un árbol AVL propio, sin estructuras ordenadas de biblioteca.
+Aplicación académica de inventario para el curso Estructura de Datos de la Universidad Latina de Costa Rica. El índice principal del inventario es un árbol AVL propio, sin estructuras ordenadas de biblioteca. Interfaz JavaFX en español y precios en colones (₡).
 
 ## Estado
 
-**M06.3 completado:** núcleo AVL verificado y suite de pruebas ampliada a 88 pruebas, todas aprobadas. La interfaz gráfica JavaFX todavía no existe (M07). Los datos se mantienen solo en memoria, sin persistencia.
+**M07.2 completado:** aplicación JavaFX con AppShell y sidebar únicos, más inventario, registro, búsqueda, actualización y eliminación reales sobre el AVL. La suite automatizada tiene 125 pruebas, todas aprobadas.
 
-| Componente | Estado |
+| Módulo | Estado |
 |---|---|
-| `model.Product` | Producto inmutable (`record`): código `int` positivo e inmutable, precio `BigDecimal` en CRC con un máximo de 2 decimales, cantidad ≥ 0 |
-| `validation.ProductValidator` | Validación y conversión de entradas textuales con mensajes en español. Rechaza la notación científica |
-| `structure.AvlTree` | Inserción, búsqueda, eliminación (sucesor inorden), actualización comercial, rotaciones LL/RR/LR/RL, recorridos, snapshot inmutable, contador de rotaciones elementales y verificación integral |
-| Servicio, estadísticas e interfaz | Pendientes (M07) |
+| Dashboard | Vista inicial con aviso de memoria temporal y accesos rápidos. Los indicadores llegan en M07.4 |
+| Inventario | Tabla en recorrido inorden, badges de disponibilidad, Editar y Eliminar con confirmación |
+| Registrar | Formulario validado con errores por campo |
+| Buscar | Búsqueda por código en el AVL, con acciones Actualizar y Eliminar |
+| Árbol AVL, Estadísticas, Laboratorio | Pendientes (M07.3, M07.4 y M07.5). Se muestran como contenedores identificados |
 
-## Tecnología
+**El inventario es temporal:** la aplicación inicia vacía y los datos se pierden al cerrarla. No hay base de datos, archivos de datos, autenticación ni guardado automático.
 
-- Java 21 (JDK 21.0.12.1)
-- Maven Wrapper (Maven 3.9.11)
-- JUnit Jupiter 5.11.4
-- JavaFX Controls 21.0.6 (preparado para la interfaz)
+## Requisitos
 
-## Requisitos y ejecución de pruebas
+- **Windows 10 u 11 con escritorio:** JavaFX necesita una pantalla.
+- **JDK 21:** el proyecto se verificó con 21.0.12.1.
+- **Conexión a Internet en la primera ejecución:** el Maven Wrapper descarga Maven 3.9.11, JavaFX 21.0.6 y el plugin `javafx-maven-plugin`.
 
-Se necesita un JDK 21. Si el `java` del sistema no es la versión 21, configúralo solo en la sesión actual de PowerShell:
+Si el `java` del sistema no es la versión 21, configúralo **solo para la sesión actual** de PowerShell:
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-21.0.12.1"
 $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 ```
 
-Desde la raíz del proyecto:
+Comprueba la versión (debe indicar Java 21):
 
 ```powershell
 .\mvnw.cmd -v
+```
+
+## Ejecutar la aplicación
+
+Desde la raíz del proyecto:
+
+```powershell
+.\mvnw.cmd javafx:run
+```
+
+El comando compila el proyecto y abre la ventana principal: 1440×900, o el área disponible de la pantalla si es menor, con un mínimo de 1100×700. Al cerrar la ventana, Maven termina con `BUILD SUCCESS`.
+
+Si usas un IDE, la clase principal es `com.avlmarket.Launcher`.
+
+## Ejecutar las pruebas
+
+```powershell
 .\mvnw.cmd clean test
 ```
 
-Resultado esperado: `Tests run: 88, Failures: 0, Errors: 0, Skipped: 0` y `BUILD SUCCESS`.
+Resultado esperado: `Tests run: 125, Failures: 0, Errors: 0, Skipped: 0` y `BUILD SUCCESS`.
 
-## Estructura
+### Pruebas gráficas y evidencias (opcional)
+
+`M071ShellEvidence` y `M072CrudEvidence` (en `src/test/java/com/avlmarket/ui/evidence`) abren la aplicación real, la manejan con sus propios controles, comprueban los resultados y guardan capturas en `docs/evidencias/`. No forman parte de `mvn test`, porque necesitan escritorio. Para ejecutarlas:
+
+```powershell
+.\mvnw.cmd test-compile
+$fx = "$env:USERPROFILE\.m2\repository\org\openjfx"
+$mp = (@("javafx-base","javafx-graphics","javafx-controls") | ForEach-Object { "$fx\$_\21.0.6\$_-21.0.6-win.jar" }) -join ";"
+java --module-path $mp --add-modules javafx.controls -cp "target\classes;target\test-classes" com.avlmarket.ui.evidence.M072CrudEvidence
+```
+
+Los datos que registran existen solo durante esa ejecución.
+
+### Verificación manual sugerida
+
+1. Ejecuta `.\mvnw.cmd javafx:run` y comprueba que la aplicación inicia en Dashboard con el aviso de inventario temporal.
+2. En Registrar, intenta guardar con datos inválidos (por ejemplo código `12a`, nombre vacío y precio `1E+3`). Cada campo debe mostrar su error y el inventario no debe cambiar.
+3. Registra varios productos en desorden y comprueba en Inventario que aparecen ordenados por código. Una cantidad `0` debe mostrarse como "Agotado".
+4. Busca un código existente y otro inexistente.
+5. Actualiza un producto: el código está bloqueado y Cancelar no cambia nada.
+6. Elimina un producto: Cancelar lo conserva; Eliminar lo quita y actualiza Inventario y Buscar.
+7. Cierra y vuelve a abrir la aplicación: el inventario debe estar vacío.
+
+## Arquitectura
 
 ```
 src/main/java/com/avlmarket/
-  model/        Product
-  validation/   ProductValidator
-  structure/    AvlTree, AvlNode (interno), AvlNodeSnapshot, AvlVerificationResult
+  Launcher                 lanzador para IDE
+  model/                   Product (record inmutable)
+  validation/              ProductValidator (reglas y conversión de texto)
+  structure/               AvlTree, AvlNode (interno), AvlNodeSnapshot, AvlVerificationResult
+  service/                 InventoryService (único AvlTree comercial), eventos y excepciones de negocio
+  ui/                      AvlMarketApp (JavaFX)
+    shell/                 AppShell, Sidebar, AppHeader, View
+    common/                Assets, Ui, Formats, Toasts, Modals
+    view/                  Dashboard, Inventario, Registrar, Buscar, formulario, acciones y pendientes
 src/main/resources/
-  assets/       iconos, branding y decoración del paquete gráfico
-  css/          theme.css (tema JavaFX inicial)
-src/test/java/  pruebas unitarias, diferenciales, de corrupción y de arquitectura
+  assets/                  iconos, branding, decoración e ilustraciones originales
+  css/theme.css            tema JavaFX (paleta opción 2)
 docs/
-  auditorias/   informes M06.1, M06.2 y M06.3
-  mockups/      referencias visuales (00-referencia-oficial.png es la principal)
-  assets/       README y manifiesto del paquete gráfico
+  auditorias/              informes M06.1, M06.2, M06.3, M07.1 y M07.2
+  evidencias/              capturas reales y registros de verificación (m07.1, m07.2)
+  mockups/                 referencias visuales (00-referencia-oficial.png es la principal)
 ```
+
+Las capas `model`, `validation`, `structure` y `service` no dependen de JavaFX. La interfaz accede al inventario solo a través de `InventoryService`. `ArchitectureRulesTest` verifica automáticamente estas reglas.
 
 ## Convenciones del AVL
 
-- Altura del árbol vacío: 0. Altura de una hoja: 1. Factor de balance = altura izquierda − altura derecha, dentro de {−1, 0, +1}.
+- La altura del árbol vacío es 0 y la de una hoja es 1.
+- Factor de balance = altura izquierda − altura derecha, dentro de {−1, 0, +1}.
 - Una rotación doble cuenta como dos rotaciones elementales.
-- Búsqueda, inserción, eliminación y actualización: O(log n). Recorridos, snapshot y verificación: O(n).
+- Complejidad: búsqueda, inserción, eliminación y actualización en O(log n); recorridos, snapshot y verificación en O(n).
 
 ## Roadmap
 
-- M06.1: fundación, modelo y validaciones. Completado
-- M06.2: núcleo AVL. Completado
-- M06.3: aseguramiento de calidad del núcleo. Completado (ver `docs/auditorias/M06.3-CORE-QA-REPORT.md`)
-- M07.1 a M07.5: AppShell y sidebar, inventario y CRUD, visualizador, dashboard y estadísticas, laboratorio
+- M06.1 a M06.3: fundación, núcleo AVL y aseguramiento de calidad. Completados
+- M07.1: fundación JavaFX, AppShell e identidad visual. Completado
+- M07.2: capa de servicio, inventario y CRUD. Completado
+- M07.3 a M07.5: visualizador y recorridos, dashboard y estadísticas, laboratorio
 - M08 y M09: pruebas integrales, evidencias y entrega
 
 Repositorio: https://github.com/chrisborg47/AVL-Market

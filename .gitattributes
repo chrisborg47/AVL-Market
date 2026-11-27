@@ -1,0 +1,30 @@
+# Normalización de finales de línea: el repositorio guarda LF; cada checkout aplica la
+# conversión local, salvo los scripts que exigen un formato concreto.
+* text=auto
+
+# Código fuente y texto
+*.java       text diff=java
+*.xml        text
+*.md         text diff=markdown
+*.css        text diff=css
+*.properties text
+*.txt        text
+*.json       text
+*.svg        text
+
+# Scripts
+*.cmd        text eol=crlf
+*.bat        text eol=crlf
+*.ps1        text eol=crlf
+*.sh         text eol=lf
+mvnw         text eol=lf
+
+# Binarios
+*.png        binary
+*.jpg        binary
+*.jpeg       binary
+*.gif        binary
+*.ico        binary
+*.jar        binary
+*.zip        binary
+*.pdf        binary

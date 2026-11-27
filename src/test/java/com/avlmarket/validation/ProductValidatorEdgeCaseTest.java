@@ -40,9 +40,18 @@ class ProductValidatorEdgeCaseTest {
         assertEquals(new BigDecimal("0.01"), ProductValidator.parsePrice("0.01"));
         assertEquals(new BigDecimal("845.5"), ProductValidator.parsePrice("845.5"));
         assertEquals(new BigDecimal("1000"), ProductValidator.parsePrice(" 1000 "));
-        assertEquals(new BigDecimal("12.50"), ProductValidator.parsePrice("+12.50"));
+        // M07.B (decisión del estudiante): "+12.50" ya no se acepta; ver rejectsExplicitPlusSignInPriceText.
+        assertEquals(new BigDecimal("12.50"), ProductValidator.parsePrice("12.50"));
         assertEquals(new BigDecimal("99999999999999999999.99"),
                 ProductValidator.parsePrice("99999999999999999999.99"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"+12.50", "+1", "+0.01", " +1250.50 ", "++5"})
+    void rejectsExplicitPlusSignInPriceText(String text) {
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> ProductValidator.parsePrice(text));
+        assertTrue(error.getMessage().contains("número decimal"), error.getMessage());
     }
 
     @Test

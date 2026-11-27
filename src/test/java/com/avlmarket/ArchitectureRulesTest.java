@@ -19,8 +19,20 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ArchitectureRulesTest {
 
     private static final Path MAIN = Path.of("src", "main", "java", "com", "avlmarket");
+    private static final List<String> CORE_LAYERS = List.of("model", "validation", "structure", "service");
+
+    private static List<Path> coreFiles() throws IOException {
+        List<Path> files = new java.util.ArrayList<>();
+        for (String layer : CORE_LAYERS) {
+            files.addAll(javaFiles(MAIN.resolve(layer)));
+        }
+        return files;
+    }
 
     private static List<Path> javaFiles(Path directory) throws IOException {
+        if (!Files.isDirectory(directory)) {
+            return List.of(); // la existencia de cada capa obligatoria se exige en expectedLayersExist
+        }
         try (Stream<Path> files = Files.walk(directory)) {
             return files.filter(path -> path.toString().endsWith(".java")).toList();
         }
@@ -40,10 +52,71 @@ class ArchitectureRulesTest {
     }
 
     @Test
-    void domainValidationAndStructureDoNotDependOnJavaFx() throws IOException {
-        for (String layer : List.of("model", "validation", "structure")) {
+    void domainValidationStructureAndServiceDoNotDependOnJavaFx() throws IOException {
+        for (String layer : CORE_LAYERS) {
             for (Path file : javaFiles(MAIN.resolve(layer))) {
                 assertFalse(read(file).contains("javafx"), "Dependencia JavaFX en " + file);
+            }
+        }
+    }
+
+    @Test
+    void expectedLayersExist() {
+        for (String layer : List.of("model", "validation", "structure", "service", "ui")) {
+            assertTrue(Files.isDirectory(MAIN.resolve(layer)), "Falta el paquete " + layer);
+        }
+    }
+
+    @Test
+    void userInterfaceUsesTheServiceInsteadOfOwningAnInventoryTree() throws IOException {
+        for (Path file : javaFiles(MAIN.resolve("ui"))) {
+            String source = read(file);
+            assertFalse(source.contains("new AvlTree"), "La interfaz no debe crear árboles de inventario: " + file);
+            assertFalse(source.contains("import com.avlmarket.structure.AvlTree;"),
+                    "La interfaz accede al inventario mediante InventoryService: " + file);
+        }
+    }
+
+    @Test
+    void moneyInUserInterfaceIsNeverConvertedToFloatingPoint() throws IOException {
+        // La interfaz usa double para geometría (alturas, anchos). Lo prohibido es convertir importes:
+        // parseo de texto a coma flotante y doubleValue()/floatValue() en líneas que tratan dinero.
+        for (Path file : javaFiles(MAIN.resolve("ui"))) {
+            String source = read(file);
+            for (String forbidden : List.of("parseDouble", "parseFloat", "Double.valueOf(", "Float.valueOf(",
+                    "new BigDecimal(0.", "String.format(\"%.2f")) {
+                assertFalse(source.contains(forbidden), forbidden + " en " + file);
+            }
+            for (String line : source.split("\\R")) {
+                boolean converts = line.contains("doubleValue()") || line.contains("floatValue()");
+                boolean money = line.matches("(?i).*(precio|price|bigdecimal|valor|crc|amount).*");
+                assertFalse(converts && money, "Conversión de importe a coma flotante en " + file + ": " + line.trim());
+            }
+        }
+    }
+
+    @Test
+    void onlyTheServiceOwnsTheCommercialInventoryTree() throws IOException {
+        long owners = 0;
+        for (Path file : javaFiles(MAIN)) {
+            String source = read(file);
+            if (source.contains("new AvlTree(")) {
+                owners++;
+                assertTrue(file.endsWith(Path.of("service", "InventoryService.java")),
+                        "Árbol AVL creado fuera de InventoryService: " + file);
+            }
+        }
+        assertTrue(owners == 1, "Debe existir exactamente un AvlTree comercial en producción");
+    }
+
+    @Test
+    void productionHasNoPersistence() throws IOException {
+        List<String> forbidden = List.of("FileOutputStream", "FileWriter", "Files.write", "Files.newBufferedWriter",
+                "ObjectOutputStream", "java.util.prefs", "java.sql", "RandomAccessFile");
+        for (Path file : javaFiles(MAIN)) {
+            String source = read(file);
+            for (String api : forbidden) {
+                assertFalse(source.contains(api), "API de persistencia " + api + " en " + file);
             }
         }
     }
@@ -62,7 +135,9 @@ class ArchitectureRulesTest {
 
     @Test
     void moneyIsNeverRepresentedWithFloatingPoint() throws IOException {
-        for (Path file : javaFiles(MAIN)) {
+        // Las capas de dominio y negocio no usan coma flotante en absoluto. La interfaz usa double solo
+        // para geometría de JavaFX y se controla en moneyInUserInterfaceIsNeverConvertedToFloatingPoint.
+        for (Path file : coreFiles()) {
             String source = read(file);
             assertFalse(source.matches("(?s).*\\b(double|float|Double|Float)\\b.*"),
                     "Tipo de coma flotante en " + file);

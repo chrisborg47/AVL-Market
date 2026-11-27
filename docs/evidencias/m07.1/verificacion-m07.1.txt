@@ -1,0 +1,63 @@
+AVL Market — Evidencia M07.1 (AppShell). Generado: 2026-11-27T15:18:15.0142072 | Java 21.0.12.1 | JavaFX 21.0.6+3
+
+PASS SHELL-01 — La vista inicial es Dashboard
+PASS NAV-1 — 'Dashboard' es la única opción activa
+PASS HDR-1 — El encabezado identifica el módulo Dashboard
+PASS SIDE-1 — Misma instancia de sidebar y ancho 236.0
+CAPTURA 01-dashboard.png (1440x900)
+PASS NAV-2 — 'Inventario' es la única opción activa
+PASS HDR-2 — El encabezado identifica el módulo Inventario
+PASS SIDE-2 — Misma instancia de sidebar y ancho 236.0
+CAPTURA 02-inventory.png (1440x900)
+PASS NAV-3 — 'Registrar' es la única opción activa
+PASS HDR-3 — El encabezado identifica el módulo Registrar
+PASS SIDE-3 — Misma instancia de sidebar y ancho 236.0
+CAPTURA 03-register.png (1440x900)
+PASS NAV-4 — 'Buscar' es la única opción activa
+PASS HDR-4 — El encabezado identifica el módulo Buscar
+PASS SIDE-4 — Misma instancia de sidebar y ancho 236.0
+CAPTURA 04-search.png (1440x900)
+PASS NAV-5 — 'Árbol AVL' es la única opción activa
+PASS HDR-5 — El encabezado identifica el módulo Árbol AVL
+PASS SIDE-5 — Misma instancia de sidebar y ancho 236.0
+CAPTURA 05-tree.png (1440x900)
+PASS NAV-6 — 'Estadísticas' es la única opción activa
+PASS HDR-6 — El encabezado identifica el módulo Estadísticas
+PASS SIDE-6 — Misma instancia de sidebar y ancho 236.0
+CAPTURA 06-statistics.png (1440x900)
+PASS NAV-7 — 'Laboratorio' es la única opción activa
+PASS HDR-7 — El encabezado identifica el módulo Laboratorio
+PASS SIDE-7 — Misma instancia de sidebar y ancho 236.0
+CAPTURA 07-laboratory.png (1440x900)
+PASS NAV-COLOR — El indicador activo usa #008D91
+PASS RESIZE-MIN — Tamaño mínimo: el sidebar conserva su ancho y el contenido se adapta
+CAPTURA 08-redimension-minima.png (1084x661)
+CAPTURA 09-redimension-amplia.png (1664x1011)
+
+Recursos gráficos cargados desde el classpath:
+  branding/app-mark.png
+  decoracion/cart-watermark.png
+  decoracion/header-waves.png
+  decoracion/sidebar-waves.png
+  icons/png/add-color.png
+  icons/png/add-white.png
+  icons/png/clock-color.png
+  icons/png/home-color.png
+  icons/png/home-white.png
+  icons/png/info-color.png
+  icons/png/lab-color.png
+  icons/png/lab-white.png
+  icons/png/product-color.png
+  icons/png/product-white.png
+  icons/png/search-color.png
+  icons/png/search-white.png
+  icons/png/stats-color.png
+  icons/png/stats-white.png
+  icons/png/tree-color.png
+  icons/png/tree-white.png
+  icons/png/university-color.png
+  icons/png/user-color.png
+  originales/logo-horizontal.png
+  originales/supermarket.png
+
+Resultado: todas las comprobaciones PASS
