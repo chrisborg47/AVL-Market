@@ -1,11 +1,14 @@
 package com.avlmarket.ui;
 
 import com.avlmarket.service.InventoryService;
+import com.avlmarket.service.StatisticsService;
 import com.avlmarket.ui.common.Assets;
+import com.avlmarket.ui.tree.TreeVisualizerView;
 import com.avlmarket.ui.view.InventoryView;
 import com.avlmarket.ui.view.ProductActions;
 import com.avlmarket.ui.view.RegisterView;
 import com.avlmarket.ui.view.SearchView;
+import com.avlmarket.ui.view.StatisticsView;
 import com.avlmarket.ui.shell.AppShell;
 import com.avlmarket.ui.shell.View;
 import com.avlmarket.ui.view.DashboardView;
@@ -48,16 +51,16 @@ public final class AvlMarketApp extends Application {
     /** Composición de la aplicación; también la usa el generador de evidencias en pruebas. */
     public static AppShell createShell(InventoryService service) {
         AppShell shell = new AppShell();
+        // Se crea antes que las vistas: su oyente marca la caché como desactualizada antes de que
+        // Dashboard y Estadísticas consulten los indicadores.
+        StatisticsService statistics = new StatisticsService(service);
         ProductActions actions = new ProductActions(shell, service);
-        shell.register(View.DASHBOARD, () -> new DashboardView(shell));
+        shell.register(View.DASHBOARD, () -> new DashboardView(shell, service, statistics));
         shell.register(View.INVENTORY, () -> new InventoryView(shell, service, actions));
         shell.register(View.REGISTER, () -> new RegisterView(shell, service));
         shell.register(View.SEARCH, () -> new SearchView(shell, service, actions));
-        shell.register(View.TREE, () -> new PendingModuleView(View.TREE, "M07.3",
-                List.of("Dibujo del árbol real con código, altura y factor de balance por nodo",
-                        "Recorridos inorden, preorden y postorden", "Verificación integral del AVL")));
-        shell.register(View.STATISTICS, () -> new PendingModuleView(View.STATISTICS, "M07.4",
-                List.of("Ocho indicadores obligatorios (EST-01 a EST-08) calculados con datos reales")));
+        shell.register(View.TREE, () -> new TreeVisualizerView(shell, service));
+        shell.register(View.STATISTICS, () -> new StatisticsView(service, statistics));
         shell.register(View.LABORATORY, () -> new PendingModuleView(View.LABORATORY, "M07.5",
                 List.of("Escenarios LL, RR, LR y RL sobre árboles independientes",
                         "Eliminaciones, validaciones y carga de 1.000 códigos con PASS/FAIL calculado")));

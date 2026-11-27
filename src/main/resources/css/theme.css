@@ -219,3 +219,37 @@
 .notification-error .banner-title { -fx-text-fill: #B3303A; }
 .notification-info { -fx-background-color: #EAF4FC; -fx-border-color: #A9CDEE transparent transparent transparent; }
 .notification-info .banner-title { -fx-text-fill: #1E68AE; }
+
+/* ---------- Árbol AVL y recorridos ---------- */
+.traversal-toggle {
+    -fx-background-color: white; -fx-border-color: #B9CFD8; -fx-border-radius: 9; -fx-background-radius: 9;
+    -fx-background-insets: 0; -fx-padding: 8 16 8 16; -fx-text-fill: -avl-petroleo; -fx-font-weight: bold; -fx-cursor: hand;
+}
+.traversal-toggle:hover { -fx-background-color: #EEF8F8; }
+.traversal-toggle:selected { -fx-background-color: -avl-turquesa; -fx-border-color: -avl-turquesa; -fx-text-fill: white; }
+.sequence-chip {
+    -fx-background-color: #EEF5F7; -fx-background-radius: 8; -fx-padding: 3 9 3 9;
+    -fx-font-weight: bold; -fx-text-fill: -avl-petroleo; -fx-font-size: 13.5px;
+}
+.sequence-chip.visited { -fx-background-color: #CDEDEE; }
+.sequence-chip.current { -fx-background-color: -avl-turquesa; -fx-text-fill: white; }
+#tree-scroll, #tree-scroll > .viewport { -fx-background-color: #FBFDFE; }
+#tree-scroll { -fx-border-color: #E3EEF2; -fx-border-radius: 10; -fx-background-radius: 10; }
+
+/* ---------- Tarjetas de indicadores (Dashboard y Estadísticas) ---------- */
+.metric-card {
+    -fx-background-radius: 14; -fx-border-radius: 14; -fx-padding: 16 18 16 18; -fx-spacing: 16;
+    -fx-effect: dropshadow(gaussian, rgba(18, 59, 96, 0.08), 12, 0.1, 0, 3); -fx-min-height: 112;
+}
+.metric-icon { -fx-background-radius: 14; -fx-min-width: 60; -fx-min-height: 60; -fx-max-width: 60; -fx-max-height: 60; -fx-background-color: rgba(255, 255, 255, 0.75); }
+.metric-tone-blue { -fx-background-color: linear-gradient(to bottom right, #F3F9FE, #E4F0FB); -fx-border-color: #C6DDF3; }
+.metric-tone-green { -fx-background-color: linear-gradient(to bottom right, #F4FBF5, #E6F5E9); -fx-border-color: #C6E6CD; }
+.metric-tone-red { -fx-background-color: linear-gradient(to bottom right, #FEF6F7, #FBE6E8); -fx-border-color: #F2C3C8; }
+.metric-tone-teal { -fx-background-color: linear-gradient(to bottom right, #F2FAFA, #E0F3F3); -fx-border-color: #BFE3E4; }
+.metric-title { -fx-font-size: 14.5px; -fx-text-fill: -avl-texto-suave; -fx-font-weight: bold; }
+.metric-value { -fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: -avl-petroleo; }
+.metric-tone-red .metric-value { -fx-text-fill: #B3303A; }
+.metric-caption { -fx-font-size: 12.5px; -fx-text-fill: -avl-texto-suave; }
+.section-title { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -avl-petroleo; }
+.summary-row { -fx-padding: 7 0 7 0; -fx-border-color: transparent transparent #EDF3F5 transparent; -fx-spacing: 10; -fx-alignment: CENTER_LEFT; }
+.metric-value-long { -fx-font-size: 21px; }

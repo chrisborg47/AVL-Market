@@ -76,6 +76,16 @@ public final class InventoryService {
         return tree.inOrder();
     }
 
+    /** RF-09: recorrido preorden real del AVL (raíz, izquierda, derecha). O(n). Lista inmutable. */
+    public List<Product> productsPreOrder() {
+        return tree.preOrder();
+    }
+
+    /** RF-09: recorrido postorden real del AVL (izquierda, derecha, raíz). O(n). Lista inmutable. */
+    public List<Product> productsPostOrder() {
+        return tree.postOrder();
+    }
+
     public int productCount() {
         return tree.nodeCount();
     }

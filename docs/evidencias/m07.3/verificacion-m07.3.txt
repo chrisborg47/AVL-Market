@@ -1,0 +1,46 @@
+AVL Market — Evidencia M07.3 (visualizador AVL). Generado: 2026-11-27T16:07:32.7544629 | Java 21.0.12.1 | JavaFX 21.0.6+3
+Datos de prueba creados solo para esta ejecución; la aplicación entregada inicia vacía.
+
+PASS EMPTY-1 — Árbol vacío: ilustración, 0 nodos, altura 0 y sin nodos ficticios
+PASS EMPTY-2 — Un árbol vacío se verifica como válido (resultado real de verifyIntegrity)
+CAPTURA 01-arbol-vacio.png (1440x900)
+PASS ROT-1 — Antes de la rotación la raíz dibujada es 30 (insertados 30, 20)
+CAPTURA 03a-antes-de-rotacion.png (1440x900)
+PASS ROT-2 — Tras registrar 10 en Registrar: rotación LL, la raíz cambia a 20 y se cuenta 1 rotación
+PASS ROT-3 — Mientras la vista estaba oculta no se redibujó; al volver se reconstruyó una sola vez
+PASS ROT-4-FIEL — Dibujo = snapshot: 3 nodos con código/h/FB, 2 conexiones, ramas correctas y sin superposiciones
+CAPTURA 03-arbol-tras-rotacion-ll.png (1440x900)
+PASS DYN-1 — Diez registros en un mismo pulso producen una sola reconstrucción del dibujo
+PASS MULTI-FIEL — Dibujo = snapshot: 13 nodos con código/h/FB, 12 conexiones, ramas correctas y sin superposiciones
+PASS MULTI-H — Métricas: 13 nodos, altura 5, 3 rotaciones
+PASS INSPECT — Al hacer clic en el nodo 15 se inspecciona su producto real
+CAPTURA 02-arbol-varios-niveles.png (1440x900)
+PASS DYN-2 — Una actualización comercial no redibuja el árbol, pero el inspector muestra el dato nuevo
+PASS TRAV-IN-1 — Secuencia mostrada = recorrido real del núcleo: [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]
+PASS TRAV-IN-2 — Paso a paso: 4 nodos visitados; actual 15 resaltado
+CAPTURA 04-recorrido-inorden.png (1440x900)
+PASS TRAV-PRE-1 — Secuencia mostrada = recorrido real del núcleo: [40, 20, 10, 5, 1, 15, 30, 25, 35, 50, 45, 60, 55]
+PASS TRAV-PRE-2 — Paso a paso: 3 nodos visitados; actual 10 resaltado
+CAPTURA 05-recorrido-preorden.png (1440x900)
+PASS TRAV-POST-1 — Secuencia mostrada = recorrido real del núcleo: [1, 5, 15, 10, 25, 35, 30, 20, 45, 55, 60, 50, 40]
+PASS TRAV-POST-2 — Paso a paso: 5 nodos visitados; actual 25 resaltado
+CAPTURA 06-recorrido-postorden.png (1440x900)
+PASS VERIFY-1 — La tarjeta muestra el resultado real: válido, 13 nodos, altura 5
+PASS VERIFY-2 — Verificar no modifica el árbol (snapshot idéntico)
+CAPTURA 07-verificacion-integral.png (1440x900)
+PASS DEL-ROOT — Al eliminar la raíz 40 el dibujo muestra la nueva raíz 20 y la verificación queda pendiente
+PASS DEL-FIEL — Dibujo = snapshot: 12 nodos con código/h/FB, 11 conexiones, ramas correctas y sin superposiciones
+CAPTURA 09-tras-eliminar-raiz.png (1440x900)
+PASS BIG-1 — Registrar hasta 1.000 productos con la vista oculta no genera redibujos (222 ms)
+PASS BIG-2 — Al mostrar la vista: una reconstrucción, 1.000 nodos y 999 conexiones (468 ms incl. pulso)
+PASS BIG-FIEL — Dibujo = snapshot: 1000 nodos con código/h/FB, 999 conexiones, ramas correctas y sin superposiciones
+PASS BIG-3 — Árbol grande presentado a escala real (legible) y centrado en la raíz
+CAPTURA 08b-estructura-grande-100.png (1440x900)
+PASS BIG-4 — «Vista general» muestra la estructura completa (zoom 2 %)
+CAPTURA 08-estructura-grande-vista-general.png (1440x900)
+PASS BIG-5 — El botón 100 % regresa a la escala real centrada en la raíz
+CAPTURA 10-arbol-tamano-minimo.png (1084x661)
+
+Datos de prueba: 30, 20 (servicio); 10 (formulario Registrar, rotación LL); 40, 50, 5, 25, 35, 45, 60, 15, 55, 1 (servicio); eliminación de la raíz desde Inventario; carga 10001.. hasta 1.000 nodos.
+
+Resultado: todas las comprobaciones PASS

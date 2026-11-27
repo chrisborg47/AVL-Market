@@ -56,6 +56,9 @@ public final class AppShell extends StackPane {
             throw new IllegalStateException("Vista no registrada: " + target);
         }
         AppView view = views.computeIfAbsent(target, ignored -> factory.get());
+        if (current != null && current != target) {
+            views.get(current).onHide();
+        }
         content.getChildren().setAll(view.root());
         current = target;
         sidebar.setActive(target);
@@ -65,6 +68,11 @@ public final class AppShell extends StackPane {
 
     public View current() {
         return current;
+    }
+
+    /** Vista ya creada (para verificaciones); vacío si todavía no se ha mostrado. */
+    public java.util.Optional<AppView> view(View view) {
+        return java.util.Optional.ofNullable(views.get(view));
     }
 
     public Sidebar sidebar() {

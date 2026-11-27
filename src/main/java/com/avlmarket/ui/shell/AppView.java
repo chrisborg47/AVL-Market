@@ -10,4 +10,8 @@ public interface AppView {
     /** Se invoca cada vez que la vista pasa a ser la activa. */
     default void onShow() {
     }
+
+    /** Se invoca cuando la vista deja de ser la activa. */
+    default void onHide() {
+    }
 }

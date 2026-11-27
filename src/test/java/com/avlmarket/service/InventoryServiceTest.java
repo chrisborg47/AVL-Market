@@ -229,6 +229,19 @@ class InventoryServiceTest {
     }
 
     @Test
+    void exposesTheThreeRealTraversals() { // CP-16 vía servicio (M07.3)
+        for (int code : new int[] {30, 20, 10, 40, 50}) { // LL en 30 y RR en 30 → raíz 20
+            service.register(product(code, "P" + code, "1.00", 1));
+        }
+        assertEquals(List.of(10, 20, 30, 40, 50), codes(service.productsInOrder()));
+        assertEquals(List.of(20, 10, 40, 30, 50), codes(service.productsPreOrder()));
+        assertEquals(List.of(10, 30, 50, 40, 20), codes(service.productsPostOrder()));
+        assertThrows(UnsupportedOperationException.class, () -> service.productsPreOrder().clear());
+        assertThrows(UnsupportedOperationException.class, () -> service.productsPostOrder().clear());
+        assertTrue(new InventoryService().productsPreOrder().isEmpty());
+    }
+
+    @Test
     void stateStaysConsistentAcrossMixedOperations() {
         for (int code = 1; code <= 300; code++) {
             service.register(product(code, "P" + code, "1.00", code % 4));

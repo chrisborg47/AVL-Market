@@ -3,7 +3,7 @@ package com.avlmarket.ui.evidence;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBase;
 import javafx.scene.control.TextInputControl;
 import javafx.scene.image.PixelFormat;
 import javafx.scene.image.WritableImage;
@@ -120,7 +120,7 @@ final class FxDriver {
     }
 
     void click(String id) {
-        Button button = node(id);
+        ButtonBase button = node(id);
         fxRun(button::fire);
         settle(250);
     }

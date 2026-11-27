@@ -25,6 +25,11 @@ public final class Formats {
         return amount.toPlainString();
     }
 
+    /** Entero con separador de miles: 4294967299 → 4,294,967,299. */
+    public static String count(long value) {
+        return new DecimalFormat("#,##0", DecimalFormatSymbols.getInstance(Locale.US)).format(value);
+    }
+
     public static String units(int quantity) {
         return quantity == 1 ? "1 unidad" : quantity + " unidades";
     }

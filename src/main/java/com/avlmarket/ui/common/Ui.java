@@ -57,6 +57,7 @@ public final class Ui {
             tile.getStyleClass().add(tileVariant);
         }
         VBox texts = new VBox(2, label(title, "page-title"), label(subtitle, "page-subtitle"));
+        texts.setAlignment(Pos.CENTER_LEFT); // centrado con el ícono aunque haya acciones altas
         HBox header = new HBox(tile, texts, hSpacer());
         header.getChildren().addAll(actions);
         header.getStyleClass().add("page-header");
