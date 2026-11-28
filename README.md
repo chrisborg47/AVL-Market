@@ -4,7 +4,7 @@ Aplicación académica de inventario para el curso Estructura de Datos de la Uni
 
 ## Estado
 
-**M09, aceptación manual completada:** aplicación JavaFX con AppShell y sidebar únicos; CRUD real sobre el AVL; visualizador del árbol con recorridos y verificación integral; Dashboard y estadísticas con datos reales; laboratorio académico interactivo con árboles aislados. La suite automatizada tiene **174 pruebas aprobadas** y la campaña M08 registró **171 comprobaciones gráficas aprobadas** (135 de regresión M07, 31 de integración y 5 de CP-21). El hotfix M09 añadió 6 comprobaciones focalizadas, más regresiones M07.3 (27), M07.5 (30) e integración M08 (31); estas categorías se reportan por separado.
+**v1.0.0 - cierre académico:** aplicación JavaFX con AppShell y sidebar únicos; CRUD real sobre el AVL; visualizador del árbol con recorridos y verificación integral; Dashboard y estadísticas con datos reales; laboratorio académico interactivo con árboles aislados. La suite automatizada tiene **174 pruebas aprobadas** y la campaña M08 registró **171 comprobaciones gráficas aprobadas** (135 de regresión M07, 31 de integración y 5 de CP-21). El hotfix M09 añadió 6 comprobaciones focalizadas, más regresiones M07.3 (27), M07.5 (30) e integración M08 (31); estas categorías se reportan por separado.
 
 | Módulo | Estado |
 |---|---|
