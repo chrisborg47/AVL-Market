@@ -28,10 +28,11 @@ Esta es una síntesis verificable del uso de IA; no reproduce conversaciones pri
 | Redimensionamiento | La auditoría a 1100×700 detectó cuatro defectos: Inventario, Árbol, Estadísticas y Laboratorio. Se corrigieron con mínimos coherentes y `FlowPane`. | Informe M08, sección 12; X01 y registros de regresión. |
 | JavaFX `Task` | El laboratorio se ajustó para no enlazar progreso de forma incompatible con el ciclo de vida de `Task`; los escenarios corren aislados y sin bloquear UI. | `LaboratoryView`, pruebas M07.5 y E23. |
 | Detector de truncamiento | El detector inicial no bastaba por sí solo; se complementó con medición de anchos, auditoría de botones e inspección de imágenes. | Informe M08, D4 y `M08IntegrationEvidence`. |
+| Hotfix M09 guiado por aceptación | La aceptación manual detectó scroll vertical insuficiente y pan poco fiable. Se investigó sin tocar el AVL: el ajuste vertical comprimía la página y el pan nativo no trataba de forma segura el contenido escalado. Se añadieron scroll exterior, pan condicionado a overflow y una evidencia focalizada 6/6. | `M09-VISUALIZER-HOTFIX-REPORT.md`, `M09VisualizerHotfixEvidence`, `docs/evidencias/m09-hotfix/`. |
 
 ## Control de calidad aplicado
 
-Las propuestas generadas fueron contrastadas con JUnit, reglas de arquitectura, revisión de diffs y evidencia UI. El resultado M08 no suma categorías heterogéneas: Surefire reportó 174 pruebas; la regresión M07 aportó 135 comprobaciones gráficas, M08 integración 31 y CP-21 cinco, para 171 comprobaciones gráficas separadas. CP-19 y CP-23 conservan aceptación manual pendiente.
+Las propuestas generadas fueron contrastadas con JUnit, reglas de arquitectura, revisión de diffs y evidencia UI. El resultado M08 no suma categorías heterogéneas: Surefire reportó 174 pruebas; la regresión M07 aportó 135 comprobaciones gráficas, M08 integración 31 y CP-21 cinco, para 171 comprobaciones gráficas separadas. M09 añadió 6 comprobaciones focalizadas y repitió tres generadores afectados (27, 30 y 31) como regresiones independientes. CP-19 y CP-23 fueron confirmados manualmente por el estudiante después del hotfix.
 
 ## Limitaciones de esta bitácora
 

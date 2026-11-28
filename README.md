@@ -4,7 +4,7 @@ Aplicación académica de inventario para el curso Estructura de Datos de la Uni
 
 ## Estado
 
-**M08 cerrado técnicamente:** aplicación JavaFX con AppShell y sidebar únicos; CRUD real sobre el AVL; visualizador del árbol con recorridos y verificación integral; Dashboard y estadísticas con datos reales; laboratorio académico interactivo con árboles aislados. La suite automatizada tiene **174 pruebas aprobadas** y la campaña M08 registró **171 comprobaciones gráficas aprobadas** (135 de regresión M07, 31 de integración y 5 de CP-21). Estas categorías se reportan por separado.
+**M09, aceptación manual completada:** aplicación JavaFX con AppShell y sidebar únicos; CRUD real sobre el AVL; visualizador del árbol con recorridos y verificación integral; Dashboard y estadísticas con datos reales; laboratorio académico interactivo con árboles aislados. La suite automatizada tiene **174 pruebas aprobadas** y la campaña M08 registró **171 comprobaciones gráficas aprobadas** (135 de regresión M07, 31 de integración y 5 de CP-21). El hotfix M09 añadió 6 comprobaciones focalizadas, más regresiones M07.3 (27), M07.5 (30) e integración M08 (31); estas categorías se reportan por separado.
 
 | Módulo | Estado |
 |---|---|
@@ -65,7 +65,7 @@ Resultado esperado: `Tests run: 174, Failures: 0, Errors: 0, Skipped: 0` y `BUIL
 - Índice de las 29 capturas finales: [`docs/evidencias/m08-final/INDEX.md`](docs/evidencias/m08-final/INDEX.md).
 - Síntesis académica lista para incorporar: [`docs/ACADEMIC-SUMMARY.md`](docs/ACADEMIC-SUMMARY.md).
 
-M08 tiene aprobación técnica. La aceptación manual del estudiante para CP-19 (correspondencia visualizador/AVL) y CP-23 (ejecución e inspección visual manual) sigue pendiente; no se afirma como realizada.
+CP-19 (correspondencia visualizador/AVL) y CP-23 (ejecución e inspección visual manual) fueron aprobados manualmente por el estudiante después del hotfix M09. Consulte el [informe del hotfix](docs/auditorias/M09-VISUALIZER-HOTFIX-REPORT.md) y la [aceptación manual](docs/acceptance/M09-MANUAL-ACCEPTANCE.md). Aún no se ha creado `v1.0.0` ni el ZIP definitivo.
 
 ### Pruebas gráficas y evidencias (opcional)
 

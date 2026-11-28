@@ -71,7 +71,7 @@ Solo la capa `ui` depende de JavaFX. Once reglas automáticas de arquitectura ve
 
 - CP-01 a CP-24 aprobados técnicamente. El detalle está en `docs/auditorias/M08-FINAL-INTEGRATION-REPORT.md`, sección 9.
 - CP-21 se verificó con un cierre y una reapertura reales del proceso.
-- CP-19 y CP-23 quedan **pendientes de la revisión humana** del estudiante.
+- CP-19 y CP-23 fueron **aprobados manualmente por el estudiante** después del hotfix M09 del visualizador. Las incidencias de scroll vertical y arrastre se documentan en `docs/auditorias/M09-VISUALIZER-HOTFIX-REPORT.md`; no se registran observaciones individuales no proporcionadas.
 
 ## 7. Evidencias
 
