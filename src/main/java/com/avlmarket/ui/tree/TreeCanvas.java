@@ -3,7 +3,9 @@ package com.avlmarket.ui.tree;
 import javafx.geometry.Bounds;
 import javafx.geometry.VPos;
 import javafx.scene.Group;
+import javafx.scene.Cursor;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -48,17 +50,25 @@ public final class TreeCanvas {
     private final Group nodeLayer = new Group();
     private final Scale scale = new Scale(1, 1, 0, 0);
     private final ScrollPane scroll;
+    private StackPane centered;
     private final Map<Integer, NodeShape> shapes = new HashMap<>();
     private TreeLayout layout = TreeLayout.of(null);
     private IntConsumer onSelect = code -> { };
     private int rebuilds;
+    private double dragStartX;
+    private double dragStartY;
+    private double dragStartH;
+    private double dragStartV;
+    private boolean dragCandidate;
+    private boolean dragging;
+    private boolean suppressClick;
 
     public TreeCanvas() {
         drawing.setId("tree-drawing");
         drawing.getChildren().addAll(edgeLayer, nodeLayer);
         drawing.getTransforms().add(scale);
         Group zoomGroup = new Group(drawing);
-        StackPane centered = new StackPane(zoomGroup);
+        centered = new StackPane(zoomGroup);
         scroll = new ScrollPane(centered);
         scroll.setId("tree-scroll");
         scroll.setPannable(true);
@@ -71,6 +81,12 @@ public final class TreeCanvas {
                 event.consume();
             }
         });
+        // ScrollPane.pannable no actualiza de forma fiable los límites cuando el contenido se escala.
+        // El pan explícito usa el exceso real del lienzo y no se activa si el árbol cabe en el viewport.
+        scroll.addEventFilter(MouseEvent.MOUSE_PRESSED, this::startPan);
+        scroll.addEventFilter(MouseEvent.MOUSE_DRAGGED, this::dragPan);
+        scroll.addEventFilter(MouseEvent.MOUSE_RELEASED, this::finishPan);
+        scroll.addEventFilter(MouseEvent.MOUSE_MOVED, event -> updatePanCursor());
     }
 
     public ScrollPane view() {
@@ -161,6 +177,79 @@ public final class TreeCanvas {
         double clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, value));
         scale.setX(clamped);
         scale.setY(clamped);
+        javafx.application.Platform.runLater(this::updatePanCursor);
+    }
+
+    /** Indica si existe contenido fuera del viewport; los árboles pequeños no requieren pan. */
+    public boolean canPan() {
+        return horizontalOverflow() > 0.5 || verticalOverflow() > 0.5;
+    }
+
+    private double horizontalOverflow() {
+        double content = Math.max(centered.getBoundsInLocal().getWidth(), layout.width() * zoom());
+        return Math.max(0, content - scroll.getViewportBounds().getWidth());
+    }
+
+    private double verticalOverflow() {
+        double content = Math.max(centered.getBoundsInLocal().getHeight(), layout.height() * zoom());
+        return Math.max(0, content - scroll.getViewportBounds().getHeight());
+    }
+
+    private void startPan(MouseEvent event) {
+        if (!canPan()) {
+            dragCandidate = false;
+            return;
+        }
+        dragStartX = event.getSceneX();
+        dragStartY = event.getSceneY();
+        dragStartH = scroll.getHvalue();
+        dragStartV = scroll.getVvalue();
+        dragCandidate = true;
+        dragging = false;
+    }
+
+    private void dragPan(MouseEvent event) {
+        if (!dragCandidate) {
+            return;
+        }
+        double dx = event.getSceneX() - dragStartX;
+        double dy = event.getSceneY() - dragStartY;
+        if (!dragging && Math.hypot(dx, dy) < 4) {
+            return;
+        }
+        dragging = true;
+        suppressClick = true;
+        double horizontal = horizontalOverflow();
+        double vertical = verticalOverflow();
+        if (horizontal > 0) {
+            scroll.setHvalue(clamp(dragStartH - dx / horizontal));
+        }
+        if (vertical > 0) {
+            scroll.setVvalue(clamp(dragStartV - dy / vertical));
+        }
+        scroll.setCursor(Cursor.CLOSED_HAND);
+        event.consume();
+    }
+
+    private void finishPan(MouseEvent event) {
+        if (!dragCandidate) {
+            return;
+        }
+        boolean moved = dragging;
+        dragCandidate = false;
+        dragging = false;
+        updatePanCursor();
+        if (moved) {
+            event.consume();
+            // MouseClicked se entrega en el mismo pulso después de MouseReleased.
+            javafx.application.Platform.runLater(() -> suppressClick = false);
+        }
+    }
+
+    private void updatePanCursor() {
+        if (!dragging) {
+            scroll.setCursor(canPan() ? Cursor.OPEN_HAND : Cursor.DEFAULT);
+        }
     }
 
     /** Ajusta la escala para ver el árbol completo (vista general); nunca amplía más allá de 100 %. */
@@ -240,10 +329,14 @@ public final class TreeCanvas {
             group.getChildren().addAll(body, codeText, heightText, balanceText);
             group.setId("tree-node-" + node.code());
             group.setOnMouseClicked(event -> {
+                if (suppressClick) {
+                    event.consume();
+                    return;
+                }
                 onSelect.accept(node.code());
                 event.consume();
             });
-            group.setCursor(javafx.scene.Cursor.HAND);
+            group.setCursor(Cursor.DEFAULT);
             setTraversal(false, false);
         }
 

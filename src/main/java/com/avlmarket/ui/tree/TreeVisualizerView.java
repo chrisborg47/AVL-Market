@@ -132,8 +132,11 @@ public final class TreeVisualizerView implements AppView {
         page.setMinHeight(600);
         root = new ScrollPane(page);
         root.setFitToWidth(true);
-        root.setFitToHeight(true);
+        // La página debe conservar su altura preferida: al expandir verificación/inspector, el
+        // ScrollPane exterior permite llegar a recorridos sin desplazar encabezado, sidebar ni estado.
+        root.setFitToHeight(false);
         root.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        root.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
 
         service.addListener(this::onInventoryChanged);
         showVerificationPending("Pulse «Verificar balance» para comprobar todos los nodos.");
@@ -184,7 +187,7 @@ public final class TreeVisualizerView implements AppView {
                 legendItem("tree-legend-root", "Raíz", "#E4F0FB", "#247BCD"),
                 legendItem(null, "Nodo", "#E8F7E9", "#258C43"),
                 balance,
-                Ui.label("Clic: inspeccionar · Ctrl + rueda: zoom", "hint"));
+                Ui.label("Clic: inspeccionar · Arrastre: desplazar si el árbol excede el área · Ctrl + rueda: zoom", "hint"));
         legend.setId("tree-legend");
         return legend;
     }
@@ -286,7 +289,11 @@ public final class TreeVisualizerView implements AppView {
         titleRow.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(traversalDescription, Priority.ALWAYS);
         traversalDescription.setMaxWidth(Double.MAX_VALUE);
-        HBox controls = new HBox(8, traversalDescription, stepLabel, previous, next, restart);
+        // En anchos estrechos los controles se reparten en otra línea; un HBox comprimía la
+        // descripción hasta convertirla visualmente en una columna de caracteres.
+        traversalDescription.setPrefWidth(260);
+        traversalDescription.setMaxWidth(380);
+        FlowPane controls = new FlowPane(8, 8, traversalDescription, stepLabel, previous, next, restart);
         controls.setAlignment(Pos.CENTER_LEFT);
         stepLabel.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
 

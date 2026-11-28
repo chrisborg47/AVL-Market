@@ -1,0 +1,12 @@
+AVL Market - evidencia M09 hotfix visualizador. Generado: 2026-11-27T20:09:17.3104898
+
+PASS M09-ROOT — 30, 20, 10 conserva raíz 20 y tres nodos tras abrir el visualizador
+PASS M09-EXPANDED — Verificación integral e inspector se expandieron con controles reales
+PASS M09-VSCROLL — A 1100x700 el contenido expandido supera el viewport y el ScrollPane exterior habilita acceso vertical
+PASS M09-LOWER-CONTENT — El contenido inferior de recorridos sigue disponible al desplazar al final
+CAPTURA 01-tree-expanded-scroll-bottom-1100x700.png (1084x661)
+PASS M09-PAN-OVERFLOW — A zoom máximo el lienzo excede el viewport y habilita arrastre; un árbol que cabe no fuerza pan
+PASS M09-PAN-MOVED — El arrastre modifica el desplazamiento cuando existe área fuera del viewport
+CAPTURA 02-tree-zoom-pan-1100x700.png (1084x661)
+
+Resultado: todas las comprobaciones PASS
