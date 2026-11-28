@@ -4,7 +4,7 @@ Aplicación académica de inventario para el curso Estructura de Datos de la Uni
 
 ## Estado
 
-**M07.5 completado:** aplicación JavaFX con AppShell y sidebar únicos; CRUD real sobre el AVL; visualizador del árbol con recorridos y verificación integral; Dashboard y estadísticas con datos reales; laboratorio académico interactivo con árboles aislados. La suite automatizada tiene 174 pruebas, todas aprobadas.
+**M08 cerrado técnicamente:** aplicación JavaFX con AppShell y sidebar únicos; CRUD real sobre el AVL; visualizador del árbol con recorridos y verificación integral; Dashboard y estadísticas con datos reales; laboratorio académico interactivo con árboles aislados. La suite automatizada tiene **174 pruebas aprobadas** y la campaña M08 registró **171 comprobaciones gráficas aprobadas** (135 de regresión M07, 31 de integración y 5 de CP-21). Estas categorías se reportan por separado.
 
 | Módulo | Estado |
 |---|---|
@@ -58,6 +58,14 @@ Si usas un IDE, la clase principal es `com.avlmarket.Launcher`.
 ```
 
 Resultado esperado: `Tests run: 174, Failures: 0, Errors: 0, Skipped: 0` y `BUILD SUCCESS`.
+
+## Evidencias finales y aceptación
+
+- Informe técnico de cierre: [`docs/auditorias/M08-FINAL-INTEGRATION-REPORT.md`](docs/auditorias/M08-FINAL-INTEGRATION-REPORT.md).
+- Índice de las 29 capturas finales: [`docs/evidencias/m08-final/INDEX.md`](docs/evidencias/m08-final/INDEX.md).
+- Síntesis académica lista para incorporar: [`docs/ACADEMIC-SUMMARY.md`](docs/ACADEMIC-SUMMARY.md).
+
+M08 tiene aprobación técnica. La aceptación manual del estudiante para CP-19 (correspondencia visualizador/AVL) y CP-23 (ejecución e inspección visual manual) sigue pendiente; no se afirma como realizada.
 
 ### Pruebas gráficas y evidencias (opcional)
 
@@ -124,6 +132,7 @@ Las capas `model`, `validation`, `structure`, `service` y `laboratory` no depend
 - M07.3: visualizador AVL, recorridos y verificación integral. Completado
 - M07.4: Dashboard y estadísticas. Completado
 - M07.5: laboratorio académico interactivo. Completado
-- M08 y M09: pruebas integrales, evidencias y entrega
+- M08: pruebas integrales y evidencias. Cerrado técnicamente; aceptación manual parcial pendiente
+- M09: auditoría y entrega final. Pendiente de autorización
 
 Repositorio: https://github.com/chrisborg47/AVL-Market

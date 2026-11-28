@@ -1,0 +1,58 @@
+AVL Market — Evidencia M07.2 (CRUD gráfico). Generado: 2026-11-27T16:45:19.2832544 | Java 21.0.12.1 | JavaFX 21.0.6+3
+Datos de prueba creados solo para esta ejecución; la aplicación entregada inicia vacía.
+
+PASS CP-21a — La aplicación inicia en Dashboard con el inventario vacío
+PASS CP-21b — El Dashboard informa que el almacenamiento es temporal
+PASS INV-01 — Inventario vacío: estado vacío visible y contador en 0
+PASS INV-02 — Inventario informa almacenamiento temporal
+CAPTURA 01-inventario-vacio.png (1440x900)
+PASS NAV-REG — El botón Registrar abre la vista Registrar
+CAPTURA 03-formulario-registro.png (1440x900)
+PASS CP-01.1 — Registro gráfico de 1005 recuperable por código; formulario limpio; AVL válido (1 nodos)
+PASS CP-01.2 — Registro gráfico de 1002 recuperable por código; formulario limpio; AVL válido (2 nodos)
+PASS CP-01.3 — Registro gráfico de 1008 recuperable por código; formulario limpio; AVL válido (3 nodos)
+PASS CP-01.4 — Registro gráfico de 1001 recuperable por código; formulario limpio; AVL válido (4 nodos)
+PASS CP-01.5 — Registro gráfico de 1012 recuperable por código; formulario limpio; AVL válido (5 nodos)
+PASS CP-01.6 — Registro gráfico de 1007 recuperable por código; formulario limpio; AVL válido (6 nodos)
+PASS CP-01.7 — Registro gráfico de 1003 recuperable por código; formulario limpio; AVL válido (7 nodos)
+PASS CP-01.8 — Registro gráfico de 1010 recuperable por código; formulario limpio; AVL válido (8 nodos)
+PASS CP-01.9 — Registro gráfico de 1004 recuperable por código; formulario limpio; AVL válido (9 nodos)
+PASS CP-01.10 — Registro gráfico de 1009 recuperable por código; formulario limpio; AVL válido (10 nodos)
+PASS NOTIF-01 — La confirmación es visible en la barra de resultados, situada bajo el contenido sin superponerse
+PASS CP-06 — Cantidad 0 aceptada e identificada como agotado (1008, 1004)
+PASS CP-05a — Errores en español junto a cada campo; el inventario no cambió
+PASS NOTIF-02 — La barra de resultados refleja el rechazo (no conserva el éxito anterior)
+CAPTURA 04-error-validacion.png (1440x900)
+PASS CP-05b — Desbordamientos y más de dos decimales escritos rechazados
+PASS CP-02 — Duplicado rechazado junto al campo Código sin sobrescribir el registro existente
+CAPTURA 10-codigo-duplicado.png (1440x900)
+PASS INV-03 — Tabla = recorrido inorden del AVL, ascendente: [1001, 1002, 1003, 1004, 1005, 1007, 1008, 1009, 1010, 1012]
+PASS INV-04 — Contador real de productos
+CAPTURA 02-inventario-con-productos.png (1440x900)
+PASS CP-03a — Búsqueda existente muestra los datos reales del producto 1007
+CAPTURA 05-busqueda-exitosa.png (1440x900)
+PASS CP-03b — Búsqueda inexistente muestra aviso de inexistencia
+CAPTURA 06-busqueda-inexistente.png (1440x900)
+PASS CP-03c — Código de búsqueda inválido rechazado
+PASS CP-04a — Formulario precargado; código visible y bloqueado
+CAPTURA 07-formulario-actualizacion.png (1440x900)
+PASS CP-04b — Cancelar la actualización no modifica datos
+PASS CP-04c — Actualización inválida rechazada; el producto original se conserva
+CAPTURA 13-error-actualizacion.png (1440x900)
+PASS CP-04d — Actualización válida: código, estructura, alturas, conteo y rotaciones conservados
+PASS CP-04e — El resultado de búsqueda se refresca (sin datos obsoletos)
+PASS CP-10a — La confirmación muestra código y nombre: Código: 1003 Nombre: Aceite vegetal 1 L Categoría: Abarrotes Existencias: 30 unidades
+CAPTURA 08-confirmacion-eliminacion.png (1440x900)
+PASS CP-10b — Cancelar no elimina ni altera la estructura
+PASS CP-07 — Eliminación de hoja (1012) con AVL válido y tabla sincronizada
+PASS CP-08 — Eliminación de nodo con un hijo (1010) con AVL válido
+PASS CP-09 — Eliminación de nodo con dos hijos (1008) con sucesor inorden y AVL válido
+PASS INV-05 — Contador actualizado tras eliminar: 7
+CAPTURA 09-inventario-despues-de-eliminar.png (1440x900)
+PASS SRCH-STALE — Tras eliminar desde Buscar, el resultado indica que el producto fue eliminado
+CAPTURA 11-busqueda-tras-eliminar.png (1440x900)
+PASS CP-11 — Confirmar sobre un producto inexistente muestra un aviso claro y no altera nada más
+CAPTURA 12-aviso-producto-inexistente.png (1440x900)
+PASS SHARED — Todas las vistas comparten el mismo AVL; estado final: [1002, 1003, 1004, 1005, 1007], altura 3, rotaciones 3
+
+Resultado: todas las comprobaciones PASS

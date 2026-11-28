@@ -1,0 +1,19 @@
+CP-21 · procedimiento de cierre y reapertura con dos procesos JVM independientes
+Fecha: 2026-11-27T16:43:50
+
+Fase primera · PID del proceso: 29460 · código de salida: 0 · proceso activo tras finalizar: False
+Fase primera · PID 29460 · 2026-11-27T16:43:53.1245235
+PASS CP21-1 — Instancia 1: inventario vacío al iniciar
+PASS CP21-2 — Instancia 1: 3 productos registrados con el formulario y verificados (raíz 3020, 1 rotación)
+CAPTURA E24a-cp21-antes-de-cerrar.png (1440x900)
+Ventana cerrada; finalizando el proceso 29460
+Errores/avisos en stderr: 0
+
+Fase segunda · PID del proceso: 32620 · código de salida: 0 · proceso activo tras finalizar: False
+Fase segunda · PID 32620 · 2026-11-27T16:43:58.1991151
+PASS CP21-3 — Instancia 2 (proceso nuevo): 0 productos, altura 0, 0 nodos, 0 rotaciones
+PASS CP21-4 — Aviso de almacenamiento exclusivamente en memoria visible
+CAPTURA E24-estado-vacio-despues-de-reiniciar.png (1440x900)
+PASS CP21-5 — Árbol AVL vacío en la nueva instancia (0 nodos, altura 0, 0 rotaciones)
+CAPTURA E24b-cp21-arbol-vacio-tras-reinicio.png (1440x900)
+Errores/avisos en stderr: 0

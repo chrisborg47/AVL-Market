@@ -1,0 +1,29 @@
+CP-24 · Revisión estática complementaria (búsquedas independientes de ArchitectureRulesTest)
+Fecha: 2026-11-27T16:44:22-06:00
+
+Archivos Java de producción                                             47
+TreeMap/TreeSet/SortedMap/NavigableMap en producción                    0 archivos
+Imports javafx en model/validation/structure/service/laboratory          0 archivos
+double/float en model/validation/structure/service/laboratory            0 archivos
+Precio declarado como BigDecimal en Product                              1 coincidencia(s)
+Suma de unidades como long (StatisticsService)                           1 coincidencia(s)
+Creaciones 'new AvlTree(' en producción                                 laboratory/ScenarioContext.java:26:    private final AvlTree tree = new AvlTree(); service/InventoryService.java:30:    private final AvlTree tree = new AvlTree(); 
+Referencias del laboratorio al servicio comercial                        0 archivos
+AvlNode público                                                         0 (debe ser 0)
+Records inmutables expuestos (snapshot, verificación, resultados)       6 de 6
+APIs de persistencia (FileWriter, Files.write, java.sql, prefs, ObjectOutputStream) 0 archivos
+Autenticación (login, password, contraseña, sesión de usuario)        0 archivos
+Accesos de red (URLConnection, HttpClient, Socket)                       0 archivos
+
+Paquetes de producción:
+  laboratory
+  model
+  service
+  structure
+  ui
+  ui/common
+  ui/lab
+  ui/shell
+  ui/tree
+  ui/view
+  validation

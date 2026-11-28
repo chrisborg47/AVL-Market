@@ -1,0 +1,6 @@
+﻿Regresión gráfica sobre el código final de M08 (capturas en target/, registros aquí)
+M071ShellEvidence | EXIT=0 | --- PASS count: 24 | avisos/excepciones: 0
+M072CrudEvidence | EXIT=0 | --- PASS count: 40 | avisos/excepciones: 0
+M073TreeEvidence | EXIT=0 | --- PASS count: 27 | avisos/excepciones: 0
+M074StatisticsEvidence | EXIT=0 | --- PASS count: 14 | avisos/excepciones: 0
+M075LaboratoryEvidence | EXIT=0 | --- PASS count: 30 | avisos/excepciones: 0

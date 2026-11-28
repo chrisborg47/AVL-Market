@@ -1,0 +1,8 @@
+CP-21 · fase 1 (primera instancia)
+
+Fase primera · PID 29460 · 2026-11-27T16:43:53.1245235
+PASS CP21-1 — Instancia 1: inventario vacío al iniciar
+PASS CP21-2 — Instancia 1: 3 productos registrados con el formulario y verificados (raíz 3020, 1 rotación)
+CAPTURA E24a-cp21-antes-de-cerrar.png (1440x900)
+
+Resultado: todas las comprobaciones PASS

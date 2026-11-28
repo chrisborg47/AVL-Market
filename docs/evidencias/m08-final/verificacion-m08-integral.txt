@@ -1,0 +1,61 @@
+AVL Market — M08 prueba integral y evidencias finales. Generado: 2026-11-27T16:43:02.6667492 | Java 21.0.12.1 | JavaFX 21.0.6+3
+Datos de prueba creados solo para esta ejecución; la aplicación entregada inicia vacía.
+
+PASS P01 — Inicio: Dashboard con 0 productos, ₡0.00, altura 0, 0 rotaciones y aviso de memoria temporal
+CAPTURA E01-dashboard-vacio.png (1440x900)
+PASS P02-E04 — Registro válido confirmado en el formulario (último: 2040)
+CAPTURA E04-registro-valido.png (1440x900)
+PASS P03 — 8 productos registrados fuera de orden; 4 rotaciones elementales (LL, RR, RL); raíz 2050; altura 4
+PASS P11-E05 — Datos inválidos rechazados campo por campo; inventario sin cambios
+CAPTURA E05-validacion-invalida.png (1440x900)
+PASS P10-E06 — Duplicado 2050 rechazado sin sobrescribir el registro existente
+CAPTURA E06-codigo-duplicado.png (1440x900)
+PASS P12 — Producto agotado 2020 (cantidad 0) aceptado; sin rotaciones nuevas
+PASS P04-P05-E03 — Inventario en inorden ascendente: [2010, 2020, 2030, 2040, 2050, 2060, 2070, 2080, 2090]
+CAPTURA E03-inventario-ordenado.png (1440x900)
+PASS P06-E07 — Búsqueda existente: 2060 Queso fresco 500 g
+CAPTURA E07-busqueda-exitosa.png (1440x900)
+PASS P07-E08 — Búsqueda inexistente: 2100 no encontrado
+CAPTURA E08-busqueda-inexistente.png (1440x900)
+CAPTURA E09-actualizacion-codigo-bloqueado.png (1440x900)
+PASS P08-P09 — Nombre, categoría, precio y cantidad actualizados; código 2060 bloqueado y estructura intacta
+CAPTURA E10-confirmacion-eliminacion.png (1440x900)
+PASS P13 — Cancelar la eliminación de 2040 no cambia nada
+PASS P14-E11 — Eliminación confirmada de 2070 (dos hijos): sucesor 2080 en su lugar; inventario sincronizado
+CAPTURA E11-inventario-despues-de-eliminar.png (1440x900)
+PASS P15-E12 — Visualizador: 8 nodos, 7 conexiones, raíz 2050 (h=4, FB=+1), 2010 (h=2, FB=−1), 2020 (h=1, FB=0)
+CAPTURA E12-visualizador-avl.png (1440x900)
+PASS P16-E13 — Recorridos reales: inorden 2010, 2020, 2030, 2040, 2050, 2060, 2080, 2090 · preorden 2050, 2030, 2010, 2020, 2040, 2080, 2060, 2090 · postorden 2020, 2010, 2040, 2030, 2060, 2090, 2080, 2050
+CAPTURA E13-recorridos.png (1440x900)
+PASS P17-E14 — Verificación integral real: AVL válido, 8 nodos, altura 4
+CAPTURA E14-verificacion-integral.png (1440x900)
+PASS P18-E02 — Dashboard: 8 productos, ₡292,607.50, altura 4, balanceado, 137 unidades, 1 agotado, 4 rotaciones
+CAPTURA E02-dashboard-con-productos.png (1440x900)
+PASS P18-E15 — EST-01..08 esperados [8, 137, 1, ₡292,607.50, 4, 8, Balanceado, 4] · mostrados [8, 137, 1, ₡292,607.50, 4, 8, Balanceado, 4]
+CAPTURA E15-estadisticas.png (1440x900)
+PASS VISUAL-1440x900 — Auditoría visual de 7 vistas (1440x900): sin textos recortados, botones fuera de la ventana ni imágenes deformadas
+PASS P19-E23 — Laboratorio completo: 12 de 12 escenarios PASS · 288 de 288 comprobaciones satisfactorias
+CAPTURA E23-resumen-laboratorio.png (1440x900)
+PASS LAB-ROT-LL — ROT-LL: PASS con 1 rotaciones (valor esperado independiente)
+CAPTURA E16-rotacion-ll.png (1440x900)
+PASS LAB-ROT-RR — ROT-RR: PASS con 1 rotaciones (valor esperado independiente)
+CAPTURA E17-rotacion-rr.png (1440x900)
+PASS LAB-ROT-LR — ROT-LR: PASS con 2 rotaciones (valor esperado independiente)
+CAPTURA E18-rotacion-lr.png (1440x900)
+PASS LAB-ROT-RL — ROT-RL: PASS con 2 rotaciones (valor esperado independiente)
+CAPTURA E19-rotacion-rl.png (1440x900)
+PASS LAB-DEL-TWO — DEL-TWO: PASS con 0 rotaciones (valor esperado independiente)
+CAPTURA E20-eliminacion-dos-hijos.png (1440x900)
+PASS LAB-DEL-REBALANCE — DEL-REBALANCE: PASS con 1 rotaciones (valor esperado independiente)
+CAPTURA E21-rebalanceo-eliminacion.png (1440x900)
+PASS LAB-BULK-ASC — BULK-ASC: PASS con 990 rotaciones (valor esperado independiente)
+CAPTURA E22-carga-1000.png (1440x900)
+PASS VISUAL-1440x900-laboratorio — Auditoría visual de 7 vistas (1440x900-laboratorio): sin textos recortados, botones fuera de la ventana ni imágenes deformadas
+PASS P20 — Inventario comercial intacto tras el laboratorio (productos, estructura, rotaciones y EST-01..08)
+PASS VISUAL-1100x700 — Auditoría visual de 7 vistas (1100x700): sin textos recortados, botones fuera de la ventana ni imágenes deformadas
+CAPTURA X01-inventario-1100x700.png (1084x661)
+PASS VISUAL-maximizada — Auditoría visual de 7 vistas (maximizada): sin textos recortados, botones fuera de la ventana ni imágenes deformadas
+CAPTURA X02-dashboard-maximizada.png (1920x1009)
+PASS WINDOW — La ventana se maximiza y se restaura conservando el AppShell
+
+Resultado: todas las comprobaciones PASS

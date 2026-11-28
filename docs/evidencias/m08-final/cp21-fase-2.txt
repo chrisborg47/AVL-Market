@@ -1,0 +1,10 @@
+CP-21 · fase 2 (segunda instancia, proceso nuevo)
+
+Fase segunda · PID 32620 · 2026-11-27T16:43:58.1991151
+PASS CP21-3 — Instancia 2 (proceso nuevo): 0 productos, altura 0, 0 nodos, 0 rotaciones
+PASS CP21-4 — Aviso de almacenamiento exclusivamente en memoria visible
+CAPTURA E24-estado-vacio-despues-de-reiniciar.png (1440x900)
+PASS CP21-5 — Árbol AVL vacío en la nueva instancia (0 nodos, altura 0, 0 rotaciones)
+CAPTURA E24b-cp21-arbol-vacio-tras-reinicio.png (1440x900)
+
+Resultado: todas las comprobaciones PASS

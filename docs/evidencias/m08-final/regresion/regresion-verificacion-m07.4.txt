@@ -1,0 +1,28 @@
+AVL Market — Evidencia M07.4 (Dashboard y Estadísticas). Generado: 2026-11-27T16:45:57.922274 | Java 21.0.12.1 | JavaFX 21.0.6+3
+Datos de prueba creados solo para esta ejecución; la aplicación entregada inicia vacía.
+
+PASS DASH-EMPTY — Dashboard: productos 0, valor ₡0.00, altura 0, Balanceado, unidades 0, agotados 0, rotaciones 0 (mostrado: 0 / ₡0.00 / 0)
+PASS DASH-EMPTY-ROOT — Raíz: árbol vacío
+CAPTURA 01-dashboard-vacio.png (1440x900)
+PASS EST-EMPTY — EST-01..08 esperados [0, 0, 0, ₡0.00, 0, 0, Balanceado, 0] · mostrados [0, 0, 0, ₡0.00, 0, 0, Balanceado, 0]
+CAPTURA 03-estadisticas-vacia.png (1440x900)
+PASS REG — 7 productos registrados mediante el formulario
+PASS DASH-FULL — Dashboard: productos 7, valor ₡201,257.50, altura 3, Balanceado, unidades 104, agotados 2, rotaciones 4 (mostrado: 7 / ₡201,257.50 / 104)
+PASS DASH-FULL-ROOT — Raíz actual 1005 (tras la rotación RL)
+CAPTURA 02-dashboard-con-productos.png (1440x900)
+PASS EST-FULL — EST-01..08 esperados [7, 104, 2, ₡201,257.50, 3, 7, Balanceado, 4] · mostrados [7, 104, 2, ₡201,257.50, 3, 7, Balanceado, 4]
+CAPTURA 04-estadisticas-con-productos.png (1440x900)
+PASS EST-REJECT — EST-01..08 esperados [7, 104, 2, ₡201,257.50, 3, 7, Balanceado, 4] · mostrados [7, 104, 2, ₡201,257.50, 3, 7, Balanceado, 4]
+PASS EST-UPDATE — EST-01..08 esperados [7, 134, 1, ₡228,257.50, 3, 7, Balanceado, 4] · mostrados [7, 134, 1, ₡228,257.50, 3, 7, Balanceado, 4]
+CAPTURA 05-estadisticas-tras-actualizar.png (1440x900)
+PASS EST-DELETE — EST-01..08 esperados [6, 116, 1, ₡158,237.50, 3, 6, Balanceado, 4] · mostrados [6, 116, 1, ₡158,237.50, 3, 6, Balanceado, 4]
+CAPTURA 06-estadisticas-tras-eliminar.png (1440x900)
+PASS DASH-AFTER — Dashboard: productos 6, valor ₡158,237.50, altura 3, Balanceado, unidades 116, agotados 1, rotaciones 4 (mostrado: 6 / ₡158,237.50 / 116)
+CAPTURA 02b-dashboard-tras-operaciones.png (1440x900)
+PASS QUICK — Las cuatro acciones rápidas navegan a su módulo real
+PASS EST-EMPTIED — EST-01..08 esperados [0, 0, 0, ₡0.00, 0, 0, Balanceado, 5] · mostrados [0, 0, 0, ₡0.00, 0, 0, Balanceado, 5]
+PASS EST-EMPTIED-ROT — Inventario vaciado: rotaciones acumuladas = 5 (no se reinician)
+CAPTURA 07-dashboard-tamano-minimo.png (1084x661)
+CAPTURA 08-estadisticas-tamano-minimo.png (1084x661)
+
+Resultado: todas las comprobaciones PASS
