@@ -38,9 +38,9 @@ public final class StatisticsView implements AppView {
     public StatisticsView(InventoryService inventory, StatisticsService statistics) {
         this.statistics = statistics;
 
-        Label auto = Ui.label("Actualización automática tras cada operación", "count-chip");
+        Label auto = Ui.label("Actualización automática", "count-chip");
         HBox header = Ui.pageHeader("stats", null, "Estadísticas",
-                "Indicadores del inventario y del árbol AVL calculados con datos reales", auto);
+                "Indicadores calculados con datos reales", auto);
 
 
         Label method = Ui.wrapping("Cálculo: EST-01 a EST-04 recorren el inventario en inorden, O(n). El valor es la suma "

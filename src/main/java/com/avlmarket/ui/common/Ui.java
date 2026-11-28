@@ -59,6 +59,11 @@ public final class Ui {
         VBox texts = new VBox(2, label(title, "page-title"), label(subtitle, "page-subtitle"));
         texts.setAlignment(Pos.CENTER_LEFT); // centrado con el ícono aunque haya acciones altas
         HBox header = new HBox(tile, texts, hSpacer());
+        for (Node action : actions) {
+            if (action instanceof Region region) {
+                region.setMinWidth(Region.USE_PREF_SIZE); // las acciones de la cabecera no se recortan
+            }
+        }
         header.getChildren().addAll(actions);
         header.getStyleClass().add("page-header");
         return header;

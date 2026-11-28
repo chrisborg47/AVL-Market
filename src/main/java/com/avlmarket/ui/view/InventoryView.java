@@ -51,7 +51,7 @@ public final class InventoryView implements AppView {
         register.setId("inventory-register");
         register.setOnAction(event -> shell.navigate(View.REGISTER));
         HBox header = Ui.pageHeader("product", "blue", "Inventario",
-                "Productos ordenados por código (recorrido inorden del árbol AVL)", count, register);
+                "Ordenado por código (recorrido inorden del AVL)", count, register);
 
         HBox notice = Ui.banner(Ui.Tone.INFO, null,
                 "Inventario temporal en memoria: la aplicación inicia vacía y los datos se pierden al cerrarla.");
@@ -97,14 +97,21 @@ public final class InventoryView implements AppView {
         status.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(data.getValue()));
         status.setCellFactory(column -> graphicCell(product -> Ui.availabilityBadge(product), "centered"));
         status.setPrefWidth(120);
-        status.setMinWidth(110);
+        status.setMinWidth(100);
 
         TableColumn<Product, Product> actionsColumn = new TableColumn<>("Acciones");
         actionsColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(data.getValue()));
         actionsColumn.setCellFactory(column -> graphicCell(this::rowActions, "centered"));
         actionsColumn.setPrefWidth(230);
-        actionsColumn.setMinWidth(220);
+        actionsColumn.setMinWidth(205);
 
+        // Mínimos según el ancho de cada encabezado y de sus valores: suman 740 px, lo que cabe en 1100×700.
+        code.setMinWidth(95);
+        category.setMinWidth(95);
+        price.setMinWidth(95);
+        quantity.setMinWidth(90);
+        status.setMinWidth(80);
+        actionsColumn.setMinWidth(200);
         table.getColumns().setAll(java.util.List.of(code, name, category, price, quantity, status, actionsColumn));
         table.getColumns().forEach(column -> {
             column.setSortable(false); // el orden mostrado es siempre el inorden del AVL
@@ -130,7 +137,7 @@ public final class InventoryView implements AppView {
         TableColumn<Product, T> column = new TableColumn<>(title);
         column.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(value.apply(data.getValue())));
         column.setPrefWidth(width);
-        column.setMinWidth(Math.min(width, 90));
+        column.setMinWidth(Math.min(width, 85));
         if (alignment != null) {
             column.setCellFactory(ignored -> {
                 TableCell<Product, T> cell = new TableCell<>() {

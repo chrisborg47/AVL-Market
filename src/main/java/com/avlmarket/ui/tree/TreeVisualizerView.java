@@ -142,7 +142,7 @@ public final class TreeVisualizerView implements AppView {
 
     // ------------------------------------------------------------------ construcción de la interfaz
 
-    private HBox canvasToolbar() {
+    private FlowPane canvasToolbar() {
         Button zoomOut = iconButton("zoom-out", "tree-zoom-out", () -> setZoom(canvas.zoom() / 1.25));
         Button zoomIn = iconButton("zoom-in", "tree-zoom-in", () -> setZoom(canvas.zoom() * 1.25));
         Button fit = Ui.button("Vista general", "fit", false, "action-secondary");
@@ -159,8 +159,17 @@ public final class TreeVisualizerView implements AppView {
         });
         zoomLabel.setId("tree-zoom-label");
         zoomLabel.setMinWidth(54);
-        HBox toolbar = new HBox(8, Ui.label("Estructura del árbol", "card-title"), Ui.hSpacer(),
-                Ui.label("Zoom", "muted"), zoomOut, zoomLabel, zoomIn, fit, actual);
+        // En anchos reducidos los controles de zoom pasan a una segunda línea en lugar de recortar el título.
+        Label titleLabel = Ui.label("Estructura del árbol", "card-title");
+        titleLabel.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
+        Label zoomText = Ui.label("Zoom", "muted");
+        zoomText.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
+        HBox zoomControls = new HBox(8, zoomText, zoomOut, zoomLabel, zoomIn, fit, actual);
+        zoomControls.setAlignment(Pos.CENTER_LEFT);
+        HBox titleBox = new HBox(titleLabel);
+        titleBox.setAlignment(Pos.CENTER_LEFT);
+        titleBox.setMinHeight(38);
+        FlowPane toolbar = new FlowPane(16, 8, titleBox, zoomControls);
         toolbar.setAlignment(Pos.CENTER_LEFT);
         return toolbar;
     }

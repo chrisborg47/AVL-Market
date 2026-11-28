@@ -131,8 +131,8 @@ public final class LaboratoryView implements AppView {
         reset.setMaxWidth(Double.MAX_VALUE);
         VBox left = new VBox(8, summary, reset, listScroll);
         VBox.setVgrow(listScroll, Priority.ALWAYS);
-        left.setMinWidth(260);
-        left.setPrefWidth(290);
+        left.setMinWidth(290);
+        left.setPrefWidth(300);
         left.setMaxWidth(310);
 
         VBox resultCard = resultCard();
@@ -140,7 +140,7 @@ public final class LaboratoryView implements AppView {
         VBox detail = new VBox(12, scenarioCard(), resultCard);
         detail.setId("lab-detail");
         HBox.setHgrow(detail, Priority.ALWAYS);
-        detail.setMinWidth(480);
+        detail.setMinWidth(445);
 
         HBox body = new HBox(16, left, detail);
         VBox.setVgrow(body, Priority.ALWAYS);
@@ -215,7 +215,13 @@ public final class LaboratoryView implements AppView {
         grid.getChildren().stream().filter(node -> GridPane.getColumnIndex(node) == 0)
                 .forEach(node -> ((Label) node).setMinWidth(Region.USE_PREF_SIZE));
 
-        HBox top = new HBox(10, title, testCase, Ui.hSpacer(), run);
+        // FlowPane: en anchos reducidos el botón pasa a la línea siguiente en lugar de recortar el título.
+        title.setMinWidth(Region.USE_PREF_SIZE);
+        testCase.setMinWidth(Region.USE_PREF_SIZE);
+        HBox titleRow = new HBox(10, title, testCase);
+        titleRow.setAlignment(Pos.CENTER_LEFT);
+        titleRow.setMinHeight(42);
+        FlowPane top = new FlowPane(16, 8, titleRow, run);
         top.setAlignment(Pos.CENTER_LEFT);
         HBox actions = new HBox(12, progress, progressLabel);
         actions.setAlignment(Pos.CENTER_LEFT);
